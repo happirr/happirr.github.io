@@ -6,37 +6,9 @@
 <title>자료 목록 · 해피르</title>
 <meta name="description" content="해피르가 인스타그램 릴스를 통해 공유하는 자료 목록입니다.">
 <link rel="icon" href="../assets/profile.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../style.css?v=20261213-2051">
-<style>
-  .notice {
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    background: var(--chip);
-    padding: 18px 20px;
-    margin: 18px 0 8px;
-    font-size: 15px;
-    line-height: 1.65;
-  }
-  .notice strong { color: var(--accent); }
-  .notice a { color: var(--accent); font-weight: 700; }
-  /* 자료 항목: 제목 + 자료 열기 + 릴스 보기 버튼 패턴 */
-  .material-item {
-    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-    padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: #fbf9f8;
-  }
-  .material-item:hover { border-color: var(--accent-bright); background: var(--soft); }
-  .material-item .title { flex: 1 1 220px; font-weight: 600; }
-  .material-item .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-  .material-item .actions a {
-    font-size: 13px; font-weight: 700; white-space: nowrap;
-    padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line);
-    color: var(--accent-dark); background: #fbf9f8;
-  }
-  .material-item .actions a.open { background: var(--chip); border-color: var(--accent-bright); }
-  .material-item .actions a:hover { border-color: var(--accent); }
-</style>
+<link rel="stylesheet" href="../style.css?v=20261213-2155">
 </head>
-<body>
+<body class="guide-page" id="top">
 
 <header class="site">
   <div class="wrap">
@@ -50,42 +22,80 @@
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap guide">
 
-  <div class="page-head">
-    <h1>자료 목록</h1>
-    <p>인스타그램 릴스를 통해 공유하는 자료들을 모아뒀어요.</p>
+  <div class="guide-hero">
+    <span class="guide-pill"><span class="heart">♡</span> HAPPIRR MATERIALS</span>
+    <h1>해피르 <span class="hl">자료 목록</span></h1>
+    <p class="sub">인스타그램 릴스를 통해 공유하는 자료들을<br>한곳에 모아뒀어요.</p>
+    <p class="meta">by. 해피르 @happirr.now <span class="heart">♡</span></p>
   </div>
 
-  <div class="notice">
-    📩 자료는 <strong>인스타그램 릴스 댓글에 키워드</strong>를 남기시면 DM으로 링크를 보내드려요.
-    DM으로 받은 링크로 들어오시면 비밀번호 없이 바로 보실 수 있고, 이 목록에서 여실 때는 비밀번호가 필요합니다.
-    아직 릴스를 못 보셨다면 <a href="https://www.instagram.com/happirr.now/" target="_blank" rel="noopener">인스타그램 @happirr.now</a>에서 확인해 주세요.
-  </div>
+  <nav class="guide-contents" aria-label="목차">
+    <div class="label">Contents</div>
+    <a href="#how-to-get"><span class="no">01</span> 자료는 이렇게 받아요</a>
+    <a href="#materials"><span class="no">02</span> 맞벌이 부부 돈관리 자료</a>
+  </nav>
 
-  <div class="cat-head">
-    <h2>맞벌이 부부 돈관리</h2>
-    <p>월급 관리와 자산 목표, 연말 점검 자료예요.</p>
-  </div>
-  <div class="list">
-    <!-- 새 자료는 아래 material-item 패턴을 복사해 제목·자료 링크·릴스 링크만 바꿔 추가하세요 -->
-    <div class="material-item">
-      <span class="title">✅ 2026 맞벌이 부부의 12월 체크리스트 5가지</span>
-      <span class="actions">
-        <a class="open" href="dec-checklist-2026-tyv7/">자료 열기 →</a>
-        <a class="reel" href="https://www.instagram.com/reel/Dgm1VcVh91F/" target="_blank" rel="noopener">릴스 보기 ↗</a>
-      </span>
+  <section class="guide-section" id="how-to-get">
+    <div class="guide-label">01 · How to get</div>
+    <h2>📩 자료는 이렇게 받아요</h2>
+    <p class="intro">자료는 <strong>인스타그램 릴스 댓글에 키워드</strong>를 남기시면 DM으로 링크를 보내드려요.</p>
+
+    <div class="guide-chips">
+      <span class="chip">💑 신혼 돈관리</span>
+      <span class="chip">🏢 직장인 루틴</span>
+      <span class="chip">🌱 크리에이터 생활</span>
+      <span class="chip">✅ 체크리스트 자료</span>
     </div>
+
+    <ol class="guide-steps">
+      <li><span>자료를 안내하는 <strong>릴스 댓글에 키워드</strong>를 남겨주세요.</span></li>
+      <li><span>DM으로 자료 링크를 보내드려요. 그 링크로 들어오시면 <strong>비밀번호 없이</strong> 바로 보실 수 있어요.</span></li>
+      <li><span>이 목록에서 여실 때는 비밀번호가 필요합니다.</span></li>
+    </ol>
+
+    <div class="guide-warn">⚠️ 아직 릴스를 못 보셨다면 <a href="https://www.instagram.com/happirr.now/" target="_blank" rel="noopener"><strong>인스타그램 @happirr.now</strong></a>에서 먼저 확인해 주세요.</div>
+
+    <div class="guide-tip"><span class="tip-label">TIP</span>DM으로 받은 링크는 저장해 두시면, 나중에 다시 열 때도 비밀번호 없이 바로 볼 수 있어요.</div>
+  </section>
+
+  <section class="guide-section" id="materials">
+    <div class="guide-label">02 · Materials</div>
+    <h2>💑 맞벌이 부부 돈관리</h2>
+    <p class="intro">월급 관리와 자산 목표, 연말 점검 자료예요.</p>
+
+    <!-- 새 자료는 아래 guide-material 패턴을 복사해 제목·설명·자료 링크·릴스 링크만 바꿔 추가하세요 -->
+    <div class="guide-material">
+      <div class="tag">연말 점검 ♡</div>
+      <h3>✅ 2026 맞벌이 부부의 12월 체크리스트 5가지</h3>
+      <p>해외주식·건강검진·고향사랑기부·연말정산·회사 복지까지, 12월에 챙겨야 할 다섯 가지를 기한과 확인 방법까지 정리했어요.</p>
+      <div class="actions">
+        <a class="guide-btn small" href="dec-checklist-2026-tyv7/">자료 열기 →</a>
+        <a class="guide-btn small outline" href="https://www.instagram.com/reel/Dgm1VcVh91F/" target="_blank" rel="noopener">릴스 보기 ↗</a>
+      </div>
+    </div>
+
+    <p class="guide-idea">💡 새 자료가 올라오면 이 목록에도 하나씩 쌓아둘게요.</p>
+  </section>
+
+  <div class="guide-cta">
+    <p class="cta-title">새 자료 소식은 인스타에서 ♡</p>
+    <a class="guide-btn" href="https://www.instagram.com/happirr.now/" target="_blank" rel="noopener">인스타그램 보러 가기 →</a>
+    <p class="cta-sub">@happirr.now · 반도체 대기업 사내부부의 신혼 돈관리</p>
   </div>
 
 </main>
 
 <footer class="site">
   <div class="wrap">
+    <span class="slogan">맞벌이 부부, 돈 벌고 쓰고 굴리기 ♡</span>
     <span>© 해피르 @happirr.now</span>
     <span><a href="https://www.instagram.com/happirr.now/" target="_blank" rel="noopener">인스타그램</a></span>
   </div>
 </footer>
+
+<a class="guide-top" href="#top" aria-label="맨 위로">↑</a>
 
 </body>
 </html>
