@@ -631,3 +631,63 @@ article.material .guide-btn { color: #fff; }
 article.material .guide-btn.outline { color: var(--accent-dark); }
 article.material .guide-contents a { color: var(--ink); font-weight: 600; }
 article.material a.chip { color: var(--ink); }
+
+/* ============================================================
+   모바일 레이아웃·글자 크기 조정 (2026-12-13)
+   휴대폰에서 헤더 메뉴가 줄바꿈되고 히어로가 좌우로 눌리던 문제 수정.
+   ============================================================ */
+.logo, nav.main a { white-space: nowrap; }
+.eyebrow { white-space: nowrap; }
+
+@media (max-width: 639px) {
+  .wrap { padding: 0 18px; }
+
+  /* 헤더: 로고 한 줄, 메뉴 한 줄로 나눠 줄바꿈 방지 */
+  header.site .wrap {
+    height: auto; flex-direction: column; align-items: flex-start;
+    gap: 2px; padding-top: 10px; padding-bottom: 10px;
+  }
+  .logo { font-size: 23px; line-height: 1.2; }
+  .logo span { font-size: 12px; }
+  nav.main {
+    width: 100%; justify-content: space-between; gap: 10px;
+    font-size: 13px; padding-top: 4px;
+  }
+
+  /* 히어로: 좌우 2열 → 세로 쌓기, 프로필은 가운데 */
+  .hero {
+    grid-template-columns: 1fr; gap: 22px; padding: 30px 0 30px;
+  }
+  .hero h1 { font-size: 27px; line-height: 1.35; margin-bottom: 12px; }
+  .hero p.lead { font-size: 15px; line-height: 1.65; margin-bottom: 20px; }
+  .eyebrow { font-size: 16px; padding: 2px 12px 4px; margin-bottom: 14px; }
+  .profile { width: min(62vw, 230px); justify-self: center; order: -1; }
+  .btn { font-size: 14px; padding: 11px 14px; }
+
+  /* 제목·본문 글자 축소 */
+  section.block { padding: 28px 0; }
+  section.block h2, .cat-head h2 { font-size: 21px; }
+  section.block p.sub { font-size: 14px; }
+  .page-head { padding: 32px 0 8px; }
+  .page-head h1 { font-size: 27px; }
+  .page-head p { font-size: 15px; }
+  .card { padding: 16px; }
+  .card h3 { font-size: 15px; }
+  .linkrow { font-size: 14px; padding: 14px 16px; }
+
+  /* 자료공유 가이드 페이지 */
+  .guide-hero { padding: 32px 0 4px; }
+  .guide-hero h1, article.material .guide-hero h1 { font-size: 28px; }
+  .guide-hero .sub { font-size: 15px; }
+  .guide-section { margin-top: 40px; }
+  .guide-section > h2, article.material .guide-section > h2 { font-size: 23px; }
+  .guide-section .intro, .guide-section p { font-size: 15px; }
+  .guide-contents { padding: 18px 20px; }
+  .guide-contents a { font-size: 14px; }
+  .guide-chips .chip { font-size: 13px; padding: 11px 12px; }
+  .guide-material h3 { font-size: 16px; }
+  .guide-cta .cta-title { font-size: 19px; }
+  article.material p, article.material li { font-size: 15px; }
+  article.material blockquote { font-size: 15px; padding: 18px; }
+  .material-gate { margin: 36px auto 16px; padding: 26px 20px; }
+}
