@@ -726,3 +726,12 @@ body.guide-page footer.site .wrap,
   body.guide-page footer.site .wrap,
   .wrap.guide { max-width: 920px; }
 }
+
+/* 자료 페이지 본문 폭도 홈과 완전히 동일하게 (2026-12-13)
+   카드·목차·표의 좌우 끝을 홈 본문 끝과 맞추고,
+   긴 문단 글줄만 왼쪽 정렬로 읽기 좋은 길이에서 끊는다. */
+.wrap.guide > * { max-width: none; }
+article.material p,
+article.material li,
+.guide-section .intro { max-width: 760px; }
+.guide-hero .sub { max-width: 560px; }
