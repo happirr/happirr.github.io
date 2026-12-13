@@ -37,6 +37,17 @@ article.material tr:last-child td{border-bottom:0}
 <nav class="main"><a href="https://www.instagram.com/happirr.now/" target="_blank" rel="noopener">인스타그램</a></nav>
 </div></header>
 <main class="wrap">
+<section class="material-gate" id="material-gate">
+<div class="lock">🔒</div>
+<h1>비밀번호를 입력해 주세요</h1>
+<p>홈페이지 목록에서 여실 때는 비밀번호가 필요해요.<br>릴스 댓글 키워드로 DM 링크를 받으셨다면, 그 링크로 들어오시면 비밀번호 없이 바로 열립니다.</p>
+<form id="material-gate-form">
+<input id="material-gate-password" type="password" placeholder="비밀번호" autocomplete="current-password" aria-label="비밀번호">
+<p class="gate-error" id="material-gate-error" hidden></p>
+<button type="submit">자료 열기</button>
+</form>
+</section>
+<div id="material-content" hidden>
 <article class="material">
 <span class="eyebrow">💑 DM 자료</span>
 <h1>2026 맞벌이 부부의<br>12월 체크리스트 5가지</h1>
@@ -171,10 +182,12 @@ article.material tr:last-child td{border-bottom:0}
 <li>해외주식 계산 예시는 일반적인 양도세 기준이에요. <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1033071489" target="_blank" rel="noopener">국내시장복귀계좌(RIA) 등 별도 과세특례</a>의 적용 여부에 따라 실제 세액은 달라질 수 있어요.</li>
 </ul>
 </article>
+</div>
 </main>
 <footer class="site"><div class="wrap">
 <span>© 해피르 @happirr.now</span>
 <span><a href="https://www.instagram.com/happirr.now/" target="_blank" rel="noopener">인스타그램</a></span>
 </div></footer>
+<script src="../../assets/material-gate.js"></script>
 </body>
 </html>

@@ -237,3 +237,51 @@ footer.site .wrap {
   gap: 8px 20px;
   justify-content: space-between;
 }
+
+/* 자료 본문 비밀번호 게이트 */
+.material-gate {
+  max-width: 420px;
+  margin: 64px auto 24px;
+  padding: 32px 28px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 14px 34px rgba(76, 154, 42, 0.14);
+  text-align: center;
+}
+.material-gate .lock { font-size: 34px; line-height: 1; margin-bottom: 14px; }
+.material-gate h1 { font-size: 22px; letter-spacing: -0.02em; margin: 0 0 10px; }
+.material-gate p { color: var(--muted); font-size: 15px; margin: 0 0 22px; }
+.material-gate form { display: flex; flex-direction: column; gap: 10px; }
+.material-gate input[type="password"] {
+  width: 100%;
+  padding: 13px 16px;
+  font-size: 16px;
+  font-family: inherit;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  outline: none;
+}
+.material-gate input[type="password"]:focus {
+  border-color: var(--accent-bright);
+  box-shadow: 0 0 0 3px var(--chip);
+}
+.material-gate button {
+  padding: 13px 16px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent-bright), var(--accent));
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  cursor: pointer;
+}
+.material-gate button:hover { opacity: 0.9; }
+.material-gate .gate-error {
+  color: #c0392b;
+  font-size: 14px;
+  margin: 2px 0 0;
+}
