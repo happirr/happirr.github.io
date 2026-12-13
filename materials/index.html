@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>자료 목록 · 해피르</title>
+<meta name="description" content="해피르 DM 자료 목록">
+<link rel="icon" href="../assets/profile.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .gate {
+    max-width: 420px;
+    margin: 56px auto 24px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: #fff;
+    padding: 32px 28px;
+    text-align: center;
+    box-shadow: 0 18px 40px rgba(76, 154, 42, 0.12);
+  }
+  .gate .lock {
+    width: 56px; height: 56px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: var(--chip);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+  }
+  .gate h1 { font-size: 24px; margin: 0 0 8px; letter-spacing: -0.02em; }
+  .gate p { color: var(--muted); margin: 0 0 22px; font-size: 15px; }
+  .gate form { display: flex; flex-direction: column; gap: 10px; }
+  .gate input[type="password"] {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    font-size: 16px;
+    font-family: inherit;
+    background: var(--bg);
+    color: var(--ink);
+    outline: none;
+  }
+  .gate input[type="password"]:focus { border-color: var(--accent-bright); background: #fff; }
+  .gate button {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent-bright), var(--accent));
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .gate button:hover { opacity: 0.9; }
+  .gate .error {
+    display: none;
+    color: #c0392b;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 14px 0 0;
+  }
+  #material-list { display: none; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="../">해피르 <span>@happirr.now</span></a>
+    <nav class="main">
+      <a href="../">홈</a>
+      <a href="../resources/">자료공유</a>
+      <a href="./" class="active">자료 목록</a>
+      <a href="https://www.instagram.com/happirr.now/" target="_blank" rel="noopener">인스타그램</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="gate" id="gate">
+    <div class="lock">🔒</div>
+    <h1>자료 목록</h1>
+    <p>비밀번호를 입력하면 자료 목록을 볼 수 있어요.</p>
+    <form id="gate-form">
+      <input type="password" id="gate-password" placeholder="비밀번호" autocomplete="current-password" autofocus>
+      <button type="submit">열기</button>
+    </form>
+    <p class="error" id="gate-error">비밀번호가 맞지 않아요. 다시 입력해 주세요.</p>
+  </div>
+
+  <div id="material-list">
+    <div class="page-head">
+      <h1>자료 목록</h1>
+      <p>DM으로 공유한 자료들을 모아뒀어요.</p>
+    </div>
+
+    <div class="cat-head">
+      <h2>맞벌이 부부 돈관리</h2>
+      <p>월급 관리와 자산 목표, 연말 점검 자료예요.</p>
+    </div>
+    <div class="list">
+      <!-- 새 DM 자료는 여기에 linkrow를 추가하세요 -->
+      <a class="linkrow" href="dec-checklist-2026-tyv7/">
+        <span>✅ 2026 맞벌이 부부의 12월 체크리스트 5가지</span><span class="meta">자료 열기 →</span>
+      </a>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© 해피르 @happirr.now</span>
+    <span><a href="../resources/">자료공유</a> · <a href="https://www.instagram.com/happirr.now/" target="_blank" rel="noopener">인스타그램</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var EXPECTED_HASH = "c03aaa49af4444aa95b0059aba0dee411594b6573e8d1c1cb9f51dd0b20e9d17";
+  var SESSION_KEY = "happirr-materials-unlocked";
+  var gate = document.getElementById("gate");
+  var list = document.getElementById("material-list");
+  var form = document.getElementById("gate-form");
+  var input = document.getElementById("gate-password");
+  var error = document.getElementById("gate-error");
+
+  function unlock() {
+    gate.style.display = "none";
+    list.style.display = "block";
+  }
+
+  try {
+    if (sessionStorage.getItem(SESSION_KEY) === "1") unlock();
+  } catch (e) {}
+
+  function sha256Hex(text) {
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function (buf) {
+      return Array.from(new Uint8Array(buf)).map(function (b) {
+        return b.toString(16).padStart(2, "0");
+      }).join("");
+    });
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    sha256Hex(input.value).then(function (hash) {
+      if (hash === EXPECTED_HASH) {
+        try { sessionStorage.setItem(SESSION_KEY, "1"); } catch (e) {}
+        error.style.display = "none";
+        unlock();
+      } else {
+        error.style.display = "block";
+        input.value = "";
+        input.focus();
+      }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
