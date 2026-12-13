@@ -19,6 +19,21 @@
   }
   .notice strong { color: var(--accent); }
   .notice a { color: var(--accent); font-weight: 700; }
+  /* 자료 항목: 제목 + 자료 열기 + 릴스 보기 버튼 패턴 */
+  .material-item {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: #fff;
+  }
+  .material-item:hover { border-color: var(--accent-bright); background: var(--soft); }
+  .material-item .title { flex: 1 1 220px; font-weight: 600; }
+  .material-item .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .material-item .actions a {
+    font-size: 13px; font-weight: 700; white-space: nowrap;
+    padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line);
+    color: var(--accent-dark); background: #fff;
+  }
+  .material-item .actions a.open { background: var(--chip); border-color: var(--accent-bright); }
+  .material-item .actions a:hover { border-color: var(--accent); }
 </style>
 </head>
 <body>
@@ -53,10 +68,14 @@
     <p>월급 관리와 자산 목표, 연말 점검 자료예요.</p>
   </div>
   <div class="list">
-    <!-- 새 자료는 여기에 linkrow를 추가하세요 -->
-    <a class="linkrow" href="dec-checklist-2026-tyv7/">
-      <span>✅ 2026 맞벌이 부부의 12월 체크리스트 5가지</span><span class="meta">자료 열기 →</span>
-    </a>
+    <!-- 새 자료는 아래 material-item 패턴을 복사해 제목·자료 링크·릴스 링크만 바꿔 추가하세요 -->
+    <div class="material-item">
+      <span class="title">✅ 2026 맞벌이 부부의 12월 체크리스트 5가지</span>
+      <span class="actions">
+        <a class="open" href="dec-checklist-2026-tyv7/">자료 열기 →</a>
+        <a class="reel" href="https://www.instagram.com/reel/Dgm1VcVh91F/" target="_blank" rel="noopener">릴스 보기 ↗</a>
+      </span>
+    </div>
   </div>
 
 </main>
