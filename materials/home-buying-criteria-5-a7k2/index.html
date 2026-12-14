@@ -269,6 +269,7 @@ article.material tr:last-child td{border-bottom:0}
 <li>7~9점: 좋음</li>
 <li>10점: 매우 좋음</li>
 </ul>
+<p style="margin:14px 0"><button type="button" class="guide-btn small" id="copy-scorecard">📋 비교표 복사하기</button> <span id="copy-scorecard-msg" style="font-size:13px;color:var(--muted)">복사해서 엑셀이나 노션에 붙여넣으면 표로 들어가요.</span></p>
 <div class="table-wrap"><table>
 <tr><th>평가 항목</th><th>최대 점수</th><th>후보 A 아파트</th><th>후보 B 아파트</th><th>후보 C 아파트</th></tr>
 <tr><td>평당가·입지</td><td>10</td><td></td><td></td><td></td></tr>
@@ -365,5 +366,34 @@ article.material tr:last-child td{border-bottom:0}
 </div></footer>
 <a class="guide-top" href="#top" aria-label="맨 위로">↑</a>
 <script src="../../assets/material-gate.js"></script>
+<script>
+document.getElementById('copy-scorecard').addEventListener('click', async function () {
+  var rows = [
+    ['우리 부부의 아파트 비교표 (총 80점 만점)'],
+    ['점수 기준: 1~3점 부족함 · 4~6점 보통 · 7~9점 좋음 · 10점 매우 좋음'],
+    ['평가 항목', '최대 점수', '후보 A 아파트', '후보 B 아파트', '후보 C 아파트'],
+    ['평당가·입지', '10', '', '', ''],
+    ['교통·서울 접근성', '10', '', '', ''],
+    ['단지 규모·거래', '10', '', '', ''],
+    ['생활 인프라', '10', '', '', ''],
+    ['실거주 수요', '10', '', '', ''],
+    ['향후 공급 물량', '10', '', '', ''],
+    ['가격 적정성', '10', '', '', ''],
+    ['아파트 상품성', '10', '', '', ''],
+    ['총점', '80', '', '', '']
+  ];
+  var text = rows.map(function (r) { return r.join('\t'); }).join('\n');
+  var msg = document.getElementById('copy-scorecard-msg');
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (e) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+  }
+  msg.textContent = '복사됐어요! 엑셀이나 노션에 붙여넣어 보세요 ☆';
+});
+</script>
 </body>
 </html>
