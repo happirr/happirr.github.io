@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>적립식 ETF 투자 가이드 · 해피르</title>
+<meta name="description" content="2030 직장인과 신혼부부를 위한 적립식 ETF 투자 가이드. 일반계좌와 연금계좌 ETF 후보, 월 30만 원 조합 예시와 20년 시뮬레이션, 백테스트 방법까지 정리했습니다.">
+<link rel="icon" href="../../assets/profile.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../style.css?v=20261213-2231">
+<style>
+article.material{padding:0 0 8px}
+article.material h1{font-size:clamp(26px,6vw,38px);line-height:1.3;letter-spacing:-.03em;margin:10px 0 8px}
+article.material .byline{color:var(--muted);font-size:14px;margin:0 0 24px}
+article.material h2{font-size:21px;letter-spacing:-.02em;margin:38px 0 12px}
+article.material p,article.material li{font-size:16px}
+article.material ul,article.material ol{padding-left:22px}
+article.material li{margin:6px 0}
+article.material a{color:var(--accent-dark);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+article.material blockquote{margin:0 0 20px;padding:18px;background:var(--soft);border:1px solid var(--line);border-radius:16px}
+article.material mark{background:#d7e6de;padding:1px 5px;border-radius:5px}
+article.material .callout{background:#fbf9f8;border:1px solid var(--line);border-left:4px solid var(--accent-bright);border-radius:12px;padding:14px 16px;margin:18px 0}
+article.material .check{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:10px 0;cursor:pointer}
+article.material .check input{width:19px;height:19px;margin-top:3px;accent-color:var(--accent);flex:none}
+.table-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:14px;background:#fbf9f8}
+article.material table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+article.material th,article.material td{text-align:left;vertical-align:top;padding:11px 13px;border-bottom:1px solid var(--line)}
+article.material th{background:var(--soft)}
+article.material tr:last-child td{border-bottom:0}
+.etf-cards{display:grid;grid-template-columns:1fr;gap:12px;margin:16px 0}
+@media(min-width:640px){.etf-cards{grid-template-columns:1fr 1fr}}
+.etf-card{border:1px solid var(--line);border-radius:16px;background:#fbf9f8;padding:16px 18px}
+.etf-card h3{margin:0 0 10px}
+.etf-card p{margin:6px 0;font-size:15px}
+.etf-card .k{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:0 7px;font-size:12px;font-weight:700;margin-right:6px}
+figure.material-img{margin:0 0 20px}
+figure.material-img img{width:100%;border-radius:16px;display:block}
+figure.material-img figcaption{color:var(--muted);font-size:12px;margin-top:6px;text-align:right}
+</style>
+</head>
+<body class="guide-page" id="top">
+<header class="site"><div class="wrap">
+<a class="logo" href="../../">해피르 <span>@happirr.now</span></a>
+<nav class="main"><a href="https://www.instagram.com/happirr.now/" target="_blank" rel="noopener">인스타그램</a></nav>
+</div></header>
+<main class="wrap guide">
+<section class="material-gate" id="material-gate">
+<span class="guide-pill"><span class="star">☆</span> HAPPIRR MATERIALS</span>
+<div class="lock" style="margin-top:16px">🔒</div>
+<h1>비밀번호를 입력해 주세요</h1>
+<p>홈페이지 목록에서 여실 때는 비밀번호가 필요해요.<br>릴스 댓글 키워드로 DM 링크를 받으셨다면, 그 링크로 들어오시면 비밀번호 없이 바로 열립니다.</p>
+<form id="material-gate-form">
+<input id="material-gate-password" type="password" placeholder="비밀번호" autocomplete="current-password" aria-label="비밀번호">
+<p class="gate-error" id="material-gate-error" hidden></p>
+<button type="submit">자료 열기</button>
+</form>
+</section>
+<div id="material-content" hidden>
+<article class="material">
+<div class="guide-hero">
+<span class="guide-pill">📈 DM MATERIALS <span class="star">☆</span></span>
+<h1>적립식 <span class="hl">ETF 투자 가이드</span></h1>
+<p class="sub">매달 월급에서 조금씩,<br>일반계좌와 연금계좌로 나눠 모으는 법이에요.</p>
+<p class="meta">by. 해피르 @happirr.now · 확인일 2026-12-18 <span class="star">☆</span></p>
+</div>
+
+<blockquote>매달 월급에서 적립식으로 ETF를 모아보고 싶은데, 막상 어떤 종목을 어느 계좌에서 사야 할지 어렵죠?<br><br>오늘은 2030 직장인과 신혼부부가 장기적으로 모아갈 ETF 후보를 일반계좌와 연금계좌로 나누어 정리했어요. 20년 뒤 얼마가 될 수 있는지, 직접 과거 데이터를 비교하는 방법까지 담았어요. ☆</blockquote>
+
+<figure class="material-img">
+<img src="https://images.unsplash.com/photo-1768839724098-d2541fe1311d?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=1600" alt="저축도 투자도, 작은 금액부터" loading="lazy">
+<figcaption>사진: <a href="https://unsplash.com/photos/a-piggy-bank-wearing-glasses-next-to-a-calculator-5AmcgCr8N1Y" target="_blank" rel="noopener">Sasun Bughdaryan / Unsplash</a></figcaption>
+</figure>
+
+<aside class="callout guide-tip"><span class="tip-label">기준</span>📖 <b>이 자료에서 고른 기준</b>
+<ul class="guide-stars">
+<li>여러 기업·시장에 분산해 투자하는 지수형 ETF 중심</li>
+<li>10~20년 이상 모아가는 데 적합한 구조와 비용</li>
+<li>적립 편의성, 계좌별 투자 가능 여부, 세금 및 손실 위험</li>
+<li>레버리지·인버스·특정 유행 테마·커버드콜 ETF는 기본 후보에서 제외했어요.</li>
+</ul>
+운용사·공시 및 공개된 서비스 정보 기반의 비교 자료이며, 모든 상품과 서비스를 직접 이용한 후기는 아니에요. <b>확인일: 2026-12-18</b></aside>
+
+<div class="guide-chips">
+<a class="chip" href="#s1">🌱 시작하기</a>
+<a class="chip" href="#s2">🏦 계좌 비교</a>
+<a class="chip" href="#s3">🇺🇸 일반계좌 ETF</a>
+<a class="chip" href="#s4">🧾 연금계좌 ETF</a>
+<a class="chip" href="#s5">🧺 월 30만 원 조합</a>
+<a class="chip" href="#s6">📈 20년 시뮬레이션</a>
+<a class="chip" href="#s7">🔬 백테스트</a>
+<a class="chip" href="#s8">✅ 체크리스트</a>
+</div>
+
+<nav class="guide-contents" aria-label="목차">
+<div class="label">Contents</div>
+<a href="#s1"><span class="no">01</span> ETF 적립식 투자, 어디서부터 시작할까요?</a>
+<a href="#s2"><span class="no">02</span> 일반계좌 vs 연금계좌, 무엇이 다를까요?</a>
+<a href="#s3"><span class="no">03</span> 일반계좌용 ETF 4가지</a>
+<a href="#s4"><span class="no">04</span> 연금계좌용 ETF 5가지</a>
+<a href="#s5"><span class="no">05</span> 매달 30만 원, 어떤 조합으로 모을까요?</a>
+<a href="#s6"><span class="no">06</span> 월 30만 원 적립, 20년 뒤에는 얼마가 될까요?</a>
+<a href="#s7"><span class="no">07</span> 백테스트 사이트 3가지</a>
+<a href="#s8"><span class="no">08</span> 시작 전 체크리스트</a>
+</nav>
+
+<section class="guide-section" id="s1">
+<div class="guide-label">01 · Start</div>
+<h2>🌱 ETF 적립식 투자, 어디서부터 시작할까요?</h2>
+<p>ETF는 여러 주식이나 채권을 한 바구니에 담아 주식처럼 거래하도록 만든 상품이에요. 적립식 투자(DCA)는 가격과 상관없이 정해진 금액을 정해진 주기에 투자하는 방식이고요.</p>
+<p>예를 들어 월급날마다 30만 원을 투자하면 가격이 높을 때 적은 수량을, 가격이 낮을 때 많은 수량을 사게 돼요. 다만 적립식이라고 손실을 피하거나 수익이 보장되는 건 아니에요.</p>
+<aside class="callout guide-tip"><span class="tip-label">해피르 정리</span>☘️ 매수 타이밍보다 오래 보유할 자산을 고르는 것, 그리고 생활에 무리 없는 금액을 정하는 것이 먼저예요.</aside>
+</section>
+
+<section class="guide-section" id="s2">
+<div class="guide-label">02 · Accounts</div>
+<h2>🏦 일반계좌 vs 연금계좌, 무엇이 다를까요?</h2>
+<div class="table-wrap"><table>
+<tr><th>구분</th><th>일반 증권계좌</th><th>연금저축펀드</th><th>IRP</th></tr>
+<tr><td>투자 목적</td><td>자유로운 자산 형성</td><td>노후 준비</td><td>노후 준비</td></tr>
+<tr><td>미국 상장 ETF 직접 매수</td><td>가능</td><td>불가</td><td>불가</td></tr>
+<tr><td>국내 상장 해외 ETF</td><td>가능</td><td>가능(허용 상품)</td><td>가능(허용 상품)</td></tr>
+<tr><td>주식형 ETF 비중</td><td>제한 없음</td><td>통상 100% 가능</td><td>위험자산 합계 70% 이내</td></tr>
+<tr><td>납입 세액공제</td><td>없음</td><td>연 600만 원 한도</td><td>연금저축과 합산 900만 원 한도</td></tr>
+<tr><td>출금</td><td>매도·결제 후 자유롭게</td><td>중도인출 시 세금 유의</td><td>중도인출에 법정 사유 등 제약</td></tr>
+</table></div>
+<p><b>일반계좌</b>는 결혼·주택·조기은퇴 등 만 55세 이전에 쓸 가능성이 있는 돈도 관리할 수 있어요. 해외주식 거래 신청 후 미국 상장 ETF에 직접 투자하거나, 국내 상장 ETF도 매수할 수 있습니다.</p>
+<p><b>연금계좌</b>에서는 미국 지수에 투자하더라도 국내 거래소에 상장된 ETF를 골라야 해요. 일반적인 연금 수령은 만 55세 이후 및 가입기간 5년 경과 등 요건을 충족해야 하며, 예외도 있어요.</p>
+<aside class="callout guide-tip"><span class="tip-label">예시</span>💰 <b>매달 30만 원을 연금계좌에 넣으면?</b><br>
+연 납입액은 360만 원이에요. 다른 납입액이 없고 공제 요건을 충족한다면 전액이 세액공제 대상 한도 안에 들어와요.
+<ul class="guide-stars">
+<li>총급여 5,500만 원 이하: 360만 원 × 16.5% = <b>59만 4,000원</b></li>
+<li>총급여 5,500만 원 초과: 360만 원 × 13.2% = <b>47만 5,200원</b></li>
+</ul>
+지방소득세 포함 계산이며, 실제 환급액은 결정세액 등 개인 상황에 따라 달라져요. 세액공제를 받은 납입금과 운용수익을 연금 외 방식으로 인출하면 원칙적으로 기타소득세 16.5%가 적용될 수 있어요.</aside>
+<p><b>세금도 확인하세요.</b> 일반계좌의 미국 상장 ETF 매매차익은 과세 대상 해외주식 등의 연간 손익통산 후 기본공제 250만 원을 뺀 금액에 22%(지방소득세 포함)가 적용돼요. 국내 상장 해외주식형 ETF는 매매차익과 과표기준가 상승분 중 작은 금액 등에 배당소득세 15.4%가 적용되는 구조예요. 분배금 과세는 별도이며 금융소득종합과세에도 유의해야 합니다. 연금계좌는 과세이연 효과가 있지만, 해외 원천세가 모두 없어지는 것은 아니고 수령 시 과세가 발생해요.</p>
+<p><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7875&mi=6449" target="_blank" rel="noopener">국세청 연금계좌 세액공제</a> · <a href="https://www.samsungfund.com/etf/pension/guide.do" target="_blank" rel="noopener">연금투자 가이드</a> · <a href="https://korea.nabo.go.kr/board/file/down.do?fid=33319156#page=169" target="_blank" rel="noopener">국회예산정책처 2026 대한민국 조세</a></p>
+</section>
+
+<section class="guide-section" id="s3">
+<div class="guide-label">03 · General account</div>
+<h2>🇺🇸 일반계좌용 ETF 4가지</h2>
+<p>미국 상장 ETF를 직접 사모으고 싶다면 아래처럼 투자 대상을 기준으로 구분해 보세요.</p>
+<div class="table-wrap"><table>
+<tr><th>ETF (티커)</th><th>투자 대상</th><th>연간 운용비용률</th></tr>
+<tr><td><a href="https://investor.vanguard.com/tools-calculators/etf-fund-comparison-tool?Ticker=voo" target="_blank" rel="noopener">VOO</a></td><td>S&amp;P 500 · 미국 대형주</td><td>0.03%</td></tr>
+<tr><td><a href="https://www.invesco.com/us/en/financial-products/etfs/invesco-nasdaq-100-etf.html" target="_blank" rel="noopener">QQQM</a></td><td>Nasdaq-100 · 비금융 대형주</td><td>0.15%</td></tr>
+<tr><td><a href="https://www.schwabassetmanagement.com/products/schd" target="_blank" rel="noopener">SCHD</a></td><td>미국 배당성장·우량 배당주</td><td>0.06%</td></tr>
+<tr><td><a href="https://fund-docs.vanguard.com/p3141.pdf" target="_blank" rel="noopener">VT</a></td><td>전 세계 선진국·신흥국 주식</td><td>0.06%</td></tr>
+</table></div>
+<div class="etf-cards">
+<div class="etf-card"><h3>VOO | 미국 시장을 중심으로</h3>
+<p><span class="k">특징</span>미국 대표 대형주에 폭넓게 분산</p>
+<p><span class="k">이런 분께</span>미국 시장을 중심으로 단순하게 장기투자하고 싶은 분</p>
+<p><span class="k">주의</span>미국 및 시가총액 상위 기업 쏠림, 주식시장 하락 위험</p></div>
+<div class="etf-card"><h3>QQQM | 성장주 비중 확대</h3>
+<p><span class="k">특징</span>나스닥 비금융 대형주 100개 중심</p>
+<p><span class="k">이런 분께</span>기술·성장주 비중을 높이고 장기 변동성을 감수할 수 있는 분</p>
+<p><span class="k">주의</span>기술주 집중 및 큰 낙폭 가능성</p></div>
+<div class="etf-card"><h3>SCHD | 배당과 기업의 질</h3>
+<p><span class="k">특징</span>재무지표와 배당 이력을 바탕으로 미국 기업 선별</p>
+<p><span class="k">이런 분께</span>분배금 지급과 배당성장주 투자를 함께 선호하는 분</p>
+<p><span class="k">주의</span>배당금은 보장되지 않으며 성장주 강세장에서 상대적으로 부진할 수 있음</p></div>
+<div class="etf-card"><h3>VT | 세계 전체에 분산</h3>
+<p><span class="k">특징</span>선진국·신흥국, 대형·중형·소형주 분산</p>
+<p><span class="k">이런 분께</span>어느 나라가 잘될지 예측하기보다 세계 주식시장에 투자하고 싶은 분</p>
+<p><span class="k">주의</span>미국 비중도 크고 세계 증시 동반 하락 시 손실 가능</p></div>
+</div>
+<p>미국 상장 ETF의 실제 비용에는 증권사 매매수수료와 환전 비용 등이 추가될 수 있어요. 1주 가격이 월 예산보다 높다면 증권사의 해외주식 소수점 매수 및 자동 적립 지원 여부를 확인해 보세요.</p>
+</section>
+
+<section class="guide-section" id="s4">
+<div class="guide-label">04 · Pension account</div>
+<h2>🧾 연금계좌용 ETF 5가지</h2>
+<p>연금저축펀드 또는 IRP라면 국내 거래소에 상장된 아래와 같은 ETF를 찾아보세요. 상품명과 함께 종목코드를 검색하면 쉬워요.</p>
+<div class="table-wrap"><table>
+<tr><th>ETF 이름 (종목코드)</th><th>투자 대상</th><th>연 총보수</th><th>IRP 분류</th></tr>
+<tr><td><a href="https://m.samsungfund.com/etf/product/view.do?id=2ETFE4" target="_blank" rel="noopener">KODEX 미국S&amp;P500 (379800)</a></td><td>미국 대형주</td><td>0.0062%</td><td>위험자산</td></tr>
+<tr><td><a href="https://m.samsungfund.com/etf/product/view.do?id=2ETFE3" target="_blank" rel="noopener">KODEX 미국나스닥100 (379810)</a></td><td>미국 성장주</td><td>0.0062%</td><td>위험자산</td></tr>
+<tr><td><a href="https://kind.krx.co.kr/disclosure/etfisudetail.do?isuCd=KR7458730009&menuIndex=0&method=searchEftIsuDetail" target="_blank" rel="noopener">TIGER 미국배당다우존스 (458730)</a></td><td>미국 배당성장주</td><td>0.01%</td><td>위험자산</td></tr>
+<tr><td><a href="https://m.samsungfund.com/etf/product/view.do?id=2ETF68" target="_blank" rel="noopener">KODEX MSCI선진국 (251350)</a></td><td>선진국 주식 분산</td><td>0.30%</td><td>위험자산</td></tr>
+<tr><td><a href="https://www.samsungfund.com/etf/product/view.do?id=2ETF48" target="_blank" rel="noopener">KODEX 단기채권PLUS (214980)</a></td><td>원화 우량 단기채권</td><td>0.15%</td><td>100% 편입 가능 상품</td></tr>
+</table></div>
+<aside class="callout guide-tip"><span class="tip-label">TIP</span>💡 <b>미국 상장 ETF와 연결해서 생각하면 쉬워요!</b>
+<ul class="guide-stars">
+<li>VOO와 유사한 시장 → KODEX 미국S&amp;P500 (또는 TIGER 미국S&amp;P500, 360750)</li>
+<li>QQQM과 유사한 시장 → KODEX 미국나스닥100 (또는 TIGER 미국나스닥100, 133690)</li>
+<li>SCHD와 유사한 전략 → TIGER 미국배당다우존스 / KODEX 미국배당다우존스(489250)</li>
+<li>VT처럼 미국 외 국가도 투자하고 싶다면 → KODEX MSCI선진국 (단, VT와 달리 신흥국·소형주를 폭넓게 포함하는 지수는 아니에요.)</li>
+</ul>
+운용 방식, 분배금, 비용, 환율 및 추적오차 때문에 성과가 완전히 같지는 않아요.</aside>
+<p><b>연금계좌에서 특히 중요한 것</b></p>
+<ul class="guide-stars">
+<li>국내 상장 ETF라고 모두 연금계좌에서 매수할 수 있는 것은 아니에요. 증권사 앱의 연금 투자 가능 여부를 확인하세요.</li>
+<li>IRP 위험자산 한도 70%는 계좌 전체 평가액 기준이에요. 나머지는 예금이나 퇴직연금 100% 편입이 허용된 상품 등을 활용할 수 있어요.</li>
+<li>단기채권 ETF도 예금이 아니므로 금리·신용 위험과 원금 손실 가능성이 있어요.</li>
+<li>표의 총보수 외에 기타 비용, 거래비용이 생겨요. 국내 ETF끼리는 <b>합성총보수·비용 및 추적오차</b>까지 확인해 주세요. 미국 ETF 비용률과 국내 표기 총보수는 비용 범위가 달라 숫자만 그대로 비교하면 안 돼요.</li>
+<li>국내 상장 미국 주식 ETF도 환노출형이라면 원/달러 환율 영향을 받아요.</li>
+</ul>
+
+<h3>실제 연금계좌에서는 어떤 ETF를 많이 담았을까요?</h3>
+<p><b>연금저축펀드 내 순자산 상위 ETF</b></p>
+<p>2026년 3분기 말 기준 금융감독원 통합연금포털 공시를 인용한 보도 자료를 참고했어요.</p>
+<div class="table-wrap"><table>
+<tr><th>순위</th><th>ETF</th><th>연금저축 내 순자산</th></tr>
+<tr><td><b>1위</b></td><td>TIGER 미국S&amp;P500 (360750)</td><td>5조 4,706억 원</td></tr>
+<tr><td><b>2위</b></td><td>TIGER 미국나스닥100 (133690)</td><td>3조 4,497억 원</td></tr>
+<tr><td>상위 10개</td><td>TIGER 미국배당다우존스 (458730)</td><td>미확인</td></tr>
+<tr><td>상위 10개</td><td>TIGER 미국필라델피아반도체나스닥</td><td>미확인</td></tr>
+<tr><td>상위 10개</td><td>TIGER 반도체TOP10</td><td>미확인</td></tr>
+</table></div>
+<p>3~10위의 정확한 순위와 금액은 공시 원자료에 접근하지 못해 확인하지 못했어요. 순자산은 보유 자산의 평가금액으로, 매수 인원이나 수익률 순위와는 달라요.</p>
+<aside class="callout guide-tip"><span class="tip-label">해피르 정리</span>☘️ 연금저축 ETF 내 전체 순자산은 약 47.8조 원이고, <b>순자산 상위 10개 ETF 중 6개가 미국 S&amp;P500 또는 나스닥100에 투자하는 상품</b>이에요. 미국 대표지수 ETF에 자금이 많이 모여 있다는 사실을 확인할 수 있어요.</aside>
+<p>출처: <a href="https://www.mt.co.kr/stock/2026/12/14/2026121415525095252" target="_blank" rel="noopener">머니투데이 (2026.12.14, 금융감독원 통합연금포털 인용)</a> · <a href="https://www.khan.co.kr/article/202611241949015/amp" target="_blank" rel="noopener">경향신문 (2026.11.24)</a></p>
+
+<p><b>퇴직연금 ETF 최근 순매수 TOP 5</b></p>
+<p>2026년 11월 1~19일, 5대 은행(KB국민·신한·하나·우리·NH농협)의 퇴직연금 계좌에서 각 은행별 순매수 상위 10개 상품을 합산한 집계예요.</p>
+<div class="table-wrap"><table>
+<tr><th>순위</th><th>ETF</th><th>순매수액</th></tr>
+<tr><td>1위</td><td>TIGER 미국S&amp;P500</td><td>약 220억 원</td></tr>
+<tr><td>2위</td><td>RISE 삼성전자SK하이닉스채권혼합50</td><td>약 184억 원</td></tr>
+<tr><td>3위</td><td>KODEX 200</td><td>약 174억 원</td></tr>
+<tr><td>4위</td><td>TIGER 반도체TOP10</td><td>약 131억 원</td></tr>
+<tr><td>5위</td><td>KODEX 미국나스닥100</td><td>약 98억 원</td></tr>
+</table></div>
+<p>순매수는 해당 기간 매수금액에서 매도금액을 뺀 값이에요. 5대 은행만의 집계로 전체 금융기관을 대상으로 한 순위는 아닙니다.</p>
+<p>출처: <a href="https://www.yna.co.kr/amp/view/AKR20261122010200002" target="_blank" rel="noopener">연합뉴스 (2026.11.23, 5대 은행 자료 취합)</a></p>
+<div class="guide-warn">⚠️ <strong>인기 순위 ≠ 미래 수익률 순위!</strong> 순자산은 과거 수익률 및 자금 유입의 영향을 받으며, 단기 순매수에는 특정 업종에 관한 당시의 투자 심리가 반영될 수 있어요. 두 표는 실제 투자자들의 선택을 이해하기 위한 참고 자료입니다.</div>
+</section>
+
+<section class="guide-section" id="s5">
+<div class="guide-label">05 · Monthly mix</div>
+<h2>🧺 매달 30만 원, 어떤 조합으로 모을까요?</h2>
+<p>다음은 종목을 어떻게 조합할지 막막한 분들을 위한 예시예요. 모든 투자자에게 동일하게 맞는 비중은 아닙니다.</p>
+<div class="table-wrap"><table>
+<tr><th>투자 성향</th><th>매월 30만 원 배분 예시</th></tr>
+<tr><td>단순 시장형</td><td>S&amp;P500 30만 원</td></tr>
+<tr><td>성장 비중 확대형</td><td>S&amp;P500 21만 원 + Nasdaq-100 9만 원</td></tr>
+<tr><td>배당주 보완형</td><td>S&amp;P500 21만 원 + 미국배당다우존스 9만 원</td></tr>
+<tr><td>글로벌 주식형</td><td>일반계좌 VT 30만 원 또는 연금계좌 MSCI선진국 30만 원(투자 범위 차이 있음)</td></tr>
+<tr><td>IRP 배분 예시</td><td>S&amp;P500 21만 원 + 퇴직연금 100% 편입 허용 단기채권 등 9만 원</td></tr>
+</table></div>
+<div class="guide-warn">⚠️ S&amp;P500과 Nasdaq-100을 함께 사더라도 빅테크 기업은 많이 겹쳐요. SCHD를 추가해도 모두 주식 ETF라 시장 급락 시 동시에 손실을 볼 수 있습니다. IRP 외 계좌에서도 주식 비중을 감당하기 어렵다면 채권·현금을 섞을 수 있어요.<br><br>IRP는 가격 상승으로 위험자산 비중이 70%에 가까워질 수 있으므로 추가 매수 전 한도를 확인해 주세요. 국내 ETF는 보통 1주 단위 매수라 예산에 못 맞추고 남은 금액은 다음 달과 합쳐 매수하는 방법도 있어요.</div>
+</section>
+
+<section class="guide-section" id="s6">
+<div class="guide-label">06 · Simulation</div>
+<h2>📈 월 30만 원 적립, 20년 뒤에는 얼마가 될까요?</h2>
+<aside class="callout guide-tip"><span class="tip-label">원금</span>💰 매달 30만 원 × 12개월 × 20년 = <b><mark>총 납입 원금 7,200만 원</mark></b><br>같은 금액을 모으더라도 투자수익률에 따라 최종 평가액은 크게 달라질 수 있어요.</aside>
+<p><b>연평균 복리수익률별 시뮬레이션</b> (단위: 만 원)</p>
+<div class="table-wrap"><table>
+<tr><th>연수익률 가정</th><th>5년</th><th>10년</th><th>15년</th><th>20년</th></tr>
+<tr><td>-3%</td><td>1,672</td><td>3,107</td><td>4,340</td><td>5,399</td></tr>
+<tr><td>0%</td><td>1,800</td><td>3,600</td><td>5,400</td><td>7,200</td></tr>
+<tr><td>4%</td><td>1,985</td><td>4,401</td><td>7,340</td><td>10,915</td></tr>
+<tr><td>7%</td><td>2,136</td><td>5,132</td><td>9,333</td><td><b>15,226</b></td></tr>
+<tr><td>10%</td><td>2,297</td><td>5,996</td><td>11,953</td><td>21,548</td></tr>
+</table></div>
+<div class="etf-cards">
+<div class="etf-card"><h3>💰 연 7% 가정</h3><p>20년 누적 납입액</p><p><b>7,200만 원</b></p></div>
+<div class="etf-card"><h3>📈 20년 뒤 평가액</h3><p>약 <b>1억 5,226만 원</b></p><p>그중 투자수익 약 8,026만 원</p></div>
+</div>
+<p><b>계산 조건</b></p>
+<ul class="guide-stars">
+<li>매월 말 30만 원씩 총 240회 납입, 초기금 0원</li>
+<li>연간 수익률을 월 복리로 변환해 일정하게 적용: 월수익률 = (1+연수익률)^(1/12)-1</li>
+<li>분배금 재투자를 전제로 한 가상 총수익률; 별도 세금, 비용, 환율 변화, 물가상승 및 연금 세액공제 환급금은 반영하지 않음</li>
+<li>각 경우는 특정 ETF의 수익률 전망이나 실제 과거 백테스트 결과가 아니에요. 일반계좌와 연금계좌가 동일한 투자성과를 얻는다고 가정한 세전 단순 비교예요.</li>
+</ul>
+<aside class="callout guide-tip"><span class="tip-label">해피르 정리</span>☘️ 연 7%는 예측이 아니라 이해를 돕기 위한 하나의 가정입니다. 실제로는 상승과 하락이 반복되며, 같은 평균 수익률이라도 적립 기간 중 수익률의 발생 순서에 따라 결과가 달라질 수 있어요. 20년이 지나도 원금 손실을 볼 수 있습니다.</aside>
+</section>
+
+<section class="guide-section" id="s7">
+<div class="guide-label">07 · Backtest</div>
+<h2>🔬 백테스트 사이트 3가지</h2>
+<p>백테스트란 과거 주가 데이터를 활용해 특정 ETF나 투자 조합을 일정 기간 보유했다면 결과가 어땠을지 확인하는 방법이에요. 수익률만 보지 말고 <b>최대낙폭(MDD)</b>, 즉 투자기간 중 고점 대비 얼마나 큰 하락을 경험했는지도 확인해 보세요.</p>
+
+<h3><a href="https://etfretro.kr/" target="_blank" rel="noopener">ETF Retro</a> — 국내 상장 ETF 비교</h3>
+<aside class="callout">
+<p><span class="k">추천 용도</span>연금저축·IRP용 ETF 비교</p>
+<p><span class="k">주요 기능</span>국내 상장 ETF, 적립식, 분배금 재투자, 최대 3개 포트폴리오 비교</p>
+<p><span class="k">사용법</span>ETF 검색 → 자세히 설정 → 월 적립액 30만 원 → 기간 설정 → 분배금 재투자 여부 선택</p>
+<p><a href="https://etfretro.kr/" target="_blank" rel="noopener">사이트 바로가기</a> · <a href="https://etfretro.kr/about/" target="_blank" rel="noopener">데이터·서비스 안내</a></p>
+</aside>
+
+<h3><a href="https://www.portfoliovisualizer.com/backtest-portfolio" target="_blank" rel="noopener">Portfolio Visualizer</a> — 미국 ETF 포트폴리오 비교</h3>
+<aside class="callout">
+<p><span class="k">추천 용도</span>일반계좌의 VOO·QQQM·SCHD 조합을 비교하고 싶은 분</p>
+<p><span class="k">주요 기능</span>정기 납입, 자산별 비중, 리밸런싱, 수익률·낙폭 비교</p>
+<p><span class="k">사용법</span>Backtest Portfolio → 티커 및 비중 입력 → Cashflows에서 정기 추가 납입 설정 → Frequency 월 단위 → 분배금 재투자 설정 → 결과 비교</p>
+<p>달러 기준으로 볼 때는 30만 원을 가정 환율로 환산하거나 동일한 달러 금액을 사용해 비교하세요. 원화 성과와 반드시 같지는 않으며 일부 기간·기능은 이용 조건에 따라 제한될 수 있어요.</p>
+<p><a href="https://www.portfoliovisualizer.com/backtest-portfolio" target="_blank" rel="noopener">사이트 바로가기</a></p>
+</aside>
+
+<h3><a href="https://mdd.ijamoa.com/portfolio" target="_blank" rel="noopener">이자모아 포트폴리오 백테스트</a> — 한글·원화 기준 비교</h3>
+<aside class="callout">
+<p><span class="k">추천 용도</span>미국 ETF를 원화 기준, 월 30만 원 적립으로 보고 싶은 분</p>
+<p><span class="k">주요 기능</span>종목별 비중, 월 납입금, 배당 재투자 반영, 미국 자산 원화 환산 옵션, MDD 확인</p>
+<p><span class="k">사용법</span>종목 및 비중 입력 → 초기금·월 적립금 입력 → 기간 선택 → 원화 환산 옵션 선택 → 백테스트 실행</p>
+<p>리밸런싱은 하지 않는 방식으로 안내되어 있어요. 환산 옵션과 결과 설명을 함께 확인하고 세금·수수료는 별도로 고려하세요.</p>
+<p><a href="https://mdd.ijamoa.com/portfolio" target="_blank" rel="noopener">사이트 바로가기</a></p>
+</aside>
+
+<p><b>백테스트를 비교할 때 체크할 5가지</b></p>
+<ul class="guide-stars">
+<li>비교 기간과 매월 납입액을 똑같이 맞추기</li>
+<li>분배금 재투자 여부와 원화/달러 기준 맞추기</li>
+<li>최종 평가액뿐 아니라 MDD 및 큰 하락 후 회복 기간 확인하기</li>
+<li>ETF 상장일 이전 데이터는 해당 ETF의 실적이 아니므로 지수·대체 상품·가상 데이터인지 구분하기</li>
+<li>특히 QQQM(2020년 설정), 국내 대표 지수 ETF들은 실제 20년 ETF 운용 이력이 부족할 수 있어요. 오래된 지수를 대체 사용해도 실제 ETF 수익률이라고 표현하면 안 됩니다.</li>
+</ul>
+<p>과거에 가장 많이 오른 조합이 앞으로도 가장 좋을지는 알 수 없어요.</p>
+</section>
+
+<section class="guide-section" id="s8">
+<div class="guide-label">08 · Checklist</div>
+<h2>✅ 시작 전 체크리스트</h2>
+<label class="check"><input type="checkbox"> <span>3~6개월치 생활비 등 상황에 맞는 비상금과 가까운 시기에 쓸 주택·결혼 자금 분리하기</span></label>
+<label class="check"><input type="checkbox"> <span>55세 이전에 쓸 가능성이 있는 돈인지, 노후까지 묶어둘 돈인지 결정하기</span></label>
+<label class="check"><input type="checkbox"> <span>추종 지수와 운용 비용을 확인하고 비슷한 ETF가 겹치지 않는지 점검하기</span></label>
+<label class="check"><input type="checkbox"> <span>자동이체 또는 자동매수 기능과 거래 단위 확인하기</span></label>
+<label class="check"><input type="checkbox"> <span>주식시장이 크게 떨어져도 유지할 수 있는 투자금 및 비중 정하기</span></label>
+
+<h3>마치며</h3>
+<p>일반계좌는 자금의 활용 시기를 자유롭게 정할 수 있다는 장점이 있고, 연금계좌는 노후 준비 과정에서 절세 효과를 기대할 수 있다는 장점이 있어요.</p>
+<p>중요한 것은 가장 높은 수익률을 낼 ETF를 맞히는 것이 아니라, <b>내가 감당할 수 있는 금액과 위험으로 꾸준히 투자할 수 있는 구조를 만드는 것</b>이라고 생각해요. ☆</p>
+<p>맞벌이 부부의 현실적인 돈 관리와 투자 이야기 — <a href="https://www.instagram.com/happirr.now/" target="_blank" rel="noopener">해피르 인스타그램</a></p>
+
+<h3>📌 출처와 이용 안내</h3>
+<ul>
+<li>정보 확인일: 2026년 12월 18일 / 세제 적용 기준: 2026년</li>
+<li>적립식 투자: <a href="https://www.investor.gov/introduction-investing/investing-basics/glossary/dollar-cost-averaging" target="_blank" rel="noopener">미국 SEC Investor.gov</a></li>
+<li>미국 ETF: <a href="https://investor.vanguard.com/tools-calculators/etf-fund-comparison-tool?Ticker=voo" target="_blank" rel="noopener">Vanguard VOO</a>, <a href="https://www.invesco.com/us-rest/contentdetail?contentId=5b4d8e58e0737710VgnVCM1000006e36b50aRCRD&dnsName=us" target="_blank" rel="noopener">Invesco QQQM 투자설명 자료</a>, <a href="https://www.schwabassetmanagement.com/products/schd" target="_blank" rel="noopener">Schwab SCHD</a>, <a href="https://fund-docs.vanguard.com/p3141.pdf" target="_blank" rel="noopener">Vanguard VT 투자설명서</a></li>
+<li>국내 ETF: <a href="https://www.samsungfund.com/etf/product/list.do" target="_blank" rel="noopener">Kodex 상품 안내</a>, <a href="https://m.samsungfund.com/sheet/20260406/2ETF68_20260331.pdf" target="_blank" rel="noopener">MSCI선진국 상품 자료</a>, <a href="https://kind.krx.co.kr/disclosure/etfisudetail.do?isuCd=KR7458730009&menuIndex=0&method=searchEftIsuDetail" target="_blank" rel="noopener">한국거래소 TIGER 미국배당다우존스 공시</a>, <a href="https://www.tigeretf.com/upload/etf/20250708095909002749.pdf" target="_blank" rel="noopener">TIGER 미국S&amp;P500</a>, <a href="https://www.tigeretf.com/upload/etf/20250404024808002792.pdf" target="_blank" rel="noopener">TIGER 미국나스닥100</a></li>
+<li>세제·계좌: <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7875&mi=6449" target="_blank" rel="noopener">국세청</a>, <a href="https://securities.miraeasset.com/public/mw/blog/html/20200507082734.html" target="_blank" rel="noopener">연금계좌 ETF 투자 안내</a>, <a href="https://korea.nabo.go.kr/board/file/down.do?fid=33319156#page=169" target="_blank" rel="noopener">국회예산정책처</a></li>
+<li>백테스트: 각 서비스의 공개 설명 및 기능 화면 확인. 실제 주문이나 특정 종목의 백테스트 실행 결과를 검증한 것은 아닙니다.</li>
+</ul>
+<p>상품 조건·세법·비용은 변경될 수 있습니다. 해피르 자료는 정보 제공 목적이며 개인별 투자자문이 아니에요. 원금 손실 가능성이 있고 수익을 보장하지 않습니다. 투자 결정 전 공식 상품설명서와 증권사 안내를 확인해 주세요. 이미지의 권리는 원저작자에게 있습니다.</p>
+</section>
+</article>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<span class="slogan">맞벌이 부부, 돈 벌고 쓰고 굴리기 ☆</span>
+<span>© 해피르 @happirr.now</span>
+<span><a href="https://www.instagram.com/happirr.now/" target="_blank" rel="noopener">인스타그램</a></span>
+</div></footer>
+<a class="guide-top" href="#top" aria-label="맨 위로">↑</a>
+<script src="../../assets/material-gate.js"></script>
+</body>
+</html>
