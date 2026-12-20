@@ -6,9 +6,163 @@
 <title>자료 목록 · 해피르</title>
 <meta name="description" content="해피르가 인스타그램 릴스를 통해 공유하는 자료 목록입니다.">
 <link rel="icon" href="../assets/profile.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../style.css?v=20261213-2231">
+<link rel="stylesheet" href="../style.css?v=20261220-materials-archive">
+<style>
+  body.materials-archive {
+    background:
+      radial-gradient(760px 420px at 88% -80px, rgba(39,109,83,.16), rgba(39,109,83,0) 68%),
+      linear-gradient(180deg, #dfd9d7 0, rgba(223,217,215,0) 430px),
+      #f3efed;
+  }
+  body.materials-archive header.site .wrap,
+  body.materials-archive footer.site .wrap,
+  body.materials-archive main.wrap { max-width: 920px; }
+  .archive-shell { padding: 42px 0 12px; }
+  .archive-profile {
+    display: flex; align-items: center; gap: 18px;
+    padding: 26px; border: 1px solid rgba(39,109,83,.18); border-radius: 28px;
+    background: rgba(251,249,248,.82); box-shadow: 0 18px 44px rgba(39,109,83,.12);
+    backdrop-filter: blur(10px);
+  }
+  .archive-avatar {
+    width: 82px; height: 82px; flex: none; object-fit: cover; object-position: 50% 22%;
+    border-radius: 50%; border: 4px solid #dfd9d7; background: #e9e3e0;
+    box-shadow: 0 10px 24px rgba(39,109,83,.22);
+  }
+  .archive-kicker {
+    display: inline-flex; align-items: center; gap: 7px;
+    color: #276d53; font-size: 12px; font-weight: 900; letter-spacing: .16em;
+  }
+  .archive-kicker::before { content: "☆"; color: #c96f4a; letter-spacing: 0; }
+  .archive-profile h1 {
+    margin: 4px 0 5px; font-family: var(--font-display); font-size: clamp(30px, 6vw, 46px);
+    line-height: 1.22; letter-spacing: -.02em;
+  }
+  .archive-profile h1 span { color: #276d53; }
+  .archive-profile p { margin: 0; color: var(--muted); font-size: 15px; }
+  .archive-count {
+    margin-left: auto; flex: none; text-align: center; min-width: 92px;
+    padding: 14px 16px; border-radius: 20px; background: #276d53; color: #fff;
+    box-shadow: 0 12px 26px rgba(39,109,83,.28);
+  }
+  .archive-count strong { display: block; font-size: 30px; line-height: 1; }
+  .archive-count span { display: block; margin-top: 5px; font-size: 11px; font-weight: 800; letter-spacing: .14em; }
+
+  .howto {
+    display: grid; grid-template-columns: auto 1fr; gap: 14px 18px; align-items: center;
+    margin-top: 16px; padding: 18px 20px; border: 1px dashed rgba(39,109,83,.45);
+    border-radius: 22px; background: rgba(223,217,215,.72);
+  }
+  .howto-title { font-family: var(--font-hand); font-size: 21px; color: #1d5540; white-space: nowrap; }
+  .howto-steps { display: flex; flex-wrap: wrap; gap: 8px; }
+  .howto-steps span {
+    display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px;
+    border-radius: 999px; background: #fbf9f8; border: 1px solid var(--line);
+    font-size: 13px; font-weight: 700;
+  }
+  .howto-steps b {
+    display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+    background: #276d53; color: #fff; font-size: 12px;
+  }
+  .howto-note { grid-column: 2; margin: -6px 0 0; color: var(--muted); font-size: 13px; }
+
+  .archive-tools { margin: 34px 0 16px; }
+  .archive-tools-head {
+    display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 14px;
+  }
+  .archive-tools h2 {
+    margin: 0; font-family: var(--font-display); font-size: clamp(24px, 4vw, 32px); line-height: 1.3;
+  }
+  .archive-tools-head p { margin: 0; color: var(--muted); font-size: 14px; }
+  .search-box {
+    display: flex; align-items: center; gap: 10px; padding: 0 16px;
+    border: 1px solid var(--line); border-radius: 999px; background: #fbf9f8;
+    box-shadow: 0 10px 28px rgba(39,109,83,.09);
+  }
+  .search-box:focus-within { border-color: #276d53; box-shadow: 0 0 0 4px rgba(223,217,215,.9); }
+  .search-box svg { width: 19px; height: 19px; flex: none; color: #276d53; }
+  .search-box input {
+    width: 100%; min-width: 0; border: 0; outline: 0; background: transparent;
+    padding: 15px 0; font: inherit; font-size: 15px; color: var(--ink);
+  }
+  .search-box input::placeholder { color: #8a948e; }
+  .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .filter-btn {
+    appearance: none; border: 1px solid var(--line); border-radius: 999px;
+    background: rgba(251,249,248,.9); color: var(--muted); cursor: pointer;
+    padding: 8px 14px; font: inherit; font-size: 13px; font-weight: 800;
+    transition: background .15s ease, color .15s ease, border-color .15s ease, transform .15s ease;
+  }
+  .filter-btn:hover { transform: translateY(-1px); border-color: #276d53; color: #1d5540; }
+  .filter-btn[aria-pressed="true"] { background: #276d53; border-color: #276d53; color: #fff; }
+
+  .material-list { display: grid; gap: 12px; }
+  .material-card {
+    position: relative; display: grid; grid-template-columns: 58px minmax(0,1fr) auto;
+    gap: 18px; align-items: center; padding: 22px;
+    border: 1px solid var(--line); border-radius: 24px; background: #fbf9f8;
+    box-shadow: 0 10px 30px rgba(39,109,83,.08);
+    transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+  }
+  .material-card:hover {
+    transform: translateY(-2px); border-color: rgba(39,109,83,.55);
+    box-shadow: 0 16px 36px rgba(39,109,83,.14);
+  }
+  .material-card[hidden] { display: none; }
+  .material-index {
+    display: grid; place-items: center; width: 58px; height: 58px; border-radius: 18px;
+    background: #dfd9d7; color: #276d53; font-family: var(--font-display);
+    font-size: 22px; font-weight: 700;
+  }
+  .material-tag {
+    display: inline-block; margin-bottom: 5px; color: #a8562f;
+    font-family: var(--font-hand); font-size: 18px; line-height: 1.2;
+  }
+  .material-card h3 { margin: 0 0 6px; font-size: 19px; line-height: 1.45; letter-spacing: -.015em; }
+  .material-card p { margin: 0; color: var(--muted); font-size: 14px; }
+  .material-actions { display: flex; flex-direction: column; gap: 8px; min-width: 116px; }
+  .material-actions a {
+    display: inline-flex; justify-content: center; align-items: center; gap: 6px;
+    padding: 10px 15px; border-radius: 999px; font-size: 13px; font-weight: 900;
+    transition: transform .15s ease, opacity .15s ease, background .15s ease;
+  }
+  .material-actions a:hover { transform: translateY(-1px); }
+  .material-actions .open { background: #276d53; color: #fff; box-shadow: 0 8px 18px rgba(39,109,83,.26); }
+  .material-actions .reel { background: #dfd9d7; color: #1d5540; border: 1px solid rgba(39,109,83,.22); }
+  .empty-state {
+    display: none; padding: 34px 20px; text-align: center; color: var(--muted);
+    border: 1px dashed var(--line); border-radius: 24px; background: rgba(251,249,248,.72);
+  }
+  .empty-state.show { display: block; }
+  .archive-footnote { margin: 18px 2px 0; color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 720px) {
+    .archive-shell { padding-top: 24px; }
+    .archive-profile { align-items: flex-start; padding: 22px; gap: 14px; }
+    .archive-avatar { width: 64px; height: 64px; border-width: 3px; }
+    .archive-count { min-width: 72px; padding: 11px 12px; border-radius: 16px; }
+    .archive-count strong { font-size: 24px; }
+    .archive-profile p { font-size: 14px; }
+    .howto { grid-template-columns: 1fr; gap: 10px; padding: 17px; }
+    .howto-note { grid-column: 1; margin-top: 0; }
+    .archive-tools-head { display: block; }
+    .archive-tools-head p { margin-top: 4px; }
+    .material-card { grid-template-columns: 46px minmax(0,1fr); gap: 14px; padding: 19px; }
+    .material-index { width: 46px; height: 46px; border-radius: 15px; font-size: 18px; }
+    .material-actions { grid-column: 2; flex-direction: row; flex-wrap: wrap; min-width: 0; }
+    .material-actions a { flex: 1 1 118px; }
+    .material-card h3 { font-size: 17px; }
+  }
+  @media (max-width: 480px) {
+    .archive-profile { flex-wrap: wrap; }
+    .archive-count { margin-left: 78px; }
+    .material-card { grid-template-columns: 1fr; }
+    .material-index { width: auto; height: 34px; justify-self: start; padding: 0 13px; }
+    .material-actions { grid-column: 1; }
+  }
+</style>
 </head>
-<body class="guide-page" id="top">
+<body class="materials-archive" id="top">
 
 <header class="site">
   <div class="wrap">
@@ -22,82 +176,94 @@
   </div>
 </header>
 
-<main class="wrap guide">
+<main class="wrap">
+  <div class="archive-shell">
+    <section class="archive-profile" aria-labelledby="archive-title">
+      <img class="archive-avatar" src="../assets/profile.svg" alt="해피르 프로필">
+      <div>
+        <span class="archive-kicker">HAPPIRR MATERIALS</span>
+        <h1 id="archive-title">해피르 <span>자료 아카이브</span></h1>
+        <p>맞벌이 부부의 돈관리 자료를 한곳에 모아뒀어요.</p>
+      </div>
+      <div class="archive-count" aria-label="자료 3개">
+        <strong>3</strong>
+        <span>MATERIALS</span>
+      </div>
+    </section>
 
-  <div class="guide-hero">
-    <span class="guide-pill"><span class="star">☆</span> HAPPIRR MATERIALS</span>
-    <h1>해피르 <span class="hl">자료 목록</span></h1>
-    <p class="sub">인스타그램 릴스를 통해 공유하는 자료들을<br>한곳에 모아뒀어요.</p>
-    <p class="meta">by. 해피르 @happirr.now <span class="star">☆</span></p>
+    <section class="howto" aria-labelledby="howto-title">
+      <div class="howto-title" id="howto-title">자료 받는 법 ☆</div>
+      <div class="howto-steps">
+        <span><b>1</b> 릴스 댓글에 키워드 남기기</span>
+        <span><b>2</b> DM으로 링크 받기</span>
+        <span><b>3</b> 비밀번호 없이 열기</span>
+      </div>
+      <p class="howto-note">이 목록에서 바로 열 때는 비밀번호가 필요해요.</p>
+    </section>
+
+    <section class="archive-tools" aria-labelledby="materials-title">
+      <div class="archive-tools-head">
+        <h2 id="materials-title">자료 모음</h2>
+        <p>최신 자료부터 보여드려요.</p>
+      </div>
+      <label class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg>
+        <span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">자료 검색</span>
+        <input id="material-search" type="search" placeholder="자료 제목이나 키워드로 검색" autocomplete="off">
+      </label>
+      <div class="filter-row" aria-label="자료 카테고리">
+        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">전체</button>
+        <button class="filter-btn" type="button" data-filter="투자" aria-pressed="false">투자</button>
+        <button class="filter-btn" type="button" data-filter="내 집 마련" aria-pressed="false">내 집 마련</button>
+        <button class="filter-btn" type="button" data-filter="연말 점검" aria-pressed="false">연말 점검</button>
+      </div>
+    </section>
+
+    <section class="material-list" id="materials" aria-label="해피르 자료 목록">
+      <!-- 새 자료는 아래 material-card 패턴을 복사해 맨 앞에 추가하세요. 최신 자료가 가장 위에 옵니다. -->
+      <article class="material-card" data-category="투자" data-search="적립식 ETF 투자 가이드 월 30만 원 연금계좌 일반계좌">
+        <div class="material-index">01</div>
+        <div>
+          <span class="material-tag">투자 ☆</span>
+          <h3>📈 적립식 ETF 투자 가이드</h3>
+          <p>월 30만 원씩 20년 모으면 얼마가 될까요?</p>
+        </div>
+        <div class="material-actions">
+          <a class="open" href="etf-guide-tr94/">자료 열기 →</a>
+        </div>
+      </article>
+
+      <article class="material-card" data-category="내 집 마련" data-search="수도권 내 집 마련 아파트 매수 기준 부동산 평당가 교통 단지 규모">
+        <div class="material-index">02</div>
+        <div>
+          <span class="material-tag">내 집 마련 ☆</span>
+          <h3>🏠 수도권 내 집 마련, 실패 확률을 줄이는 아파트 매수 기준 5가지</h3>
+          <p>1년 전 6억대에 산 집, 지금은 11억대. 저희가 본 기준 8가지예요.</p>
+        </div>
+        <div class="material-actions">
+          <a class="open" href="home-buying-criteria-5-a7k2/">자료 열기 →</a>
+          <a class="reel" href="https://www.instagram.com/reel/DhAIITdSSxA/" target="_blank" rel="noopener">릴스 보기 ↗</a>
+        </div>
+      </article>
+
+      <article class="material-card" data-category="연말 점검" data-search="2026 맞벌이 부부 12월 체크리스트 연말 점검 돈관리">
+        <div class="material-index">03</div>
+        <div>
+          <span class="material-tag">연말 점검 ☆</span>
+          <h3>✅ 2026 맞벌이 부부의 12월 체크리스트 5가지</h3>
+          <p>놓치면 돈이 사라지는 12월 체크리스트예요.</p>
+        </div>
+        <div class="material-actions">
+          <a class="open" href="dec-checklist-2026-tyv7/">자료 열기 →</a>
+          <a class="reel" href="https://www.instagram.com/reel/Dgm1VcVh91F/" target="_blank" rel="noopener">릴스 보기 ↗</a>
+        </div>
+      </article>
+
+      <div class="empty-state" id="empty-state">찾는 자료가 없어요. 다른 키워드로 검색해 보세요.</div>
+    </section>
+
+    <p class="archive-footnote">💡 새 자료가 올라오면 이 목록에도 하나씩 쌓아둘게요.</p>
   </div>
-
-  <nav class="guide-contents" aria-label="목차">
-    <div class="label">Contents</div>
-    <a href="#how-to-get"><span class="no">01</span> 자료는 이렇게 받아요</a>
-    <a href="#materials"><span class="no">02</span> 해피르 자료 모음</a>
-  </nav>
-
-  <section class="guide-section" id="how-to-get">
-    <div class="guide-label">01 · How to get</div>
-    <h2>📩 자료는 이렇게 받아요</h2>
-    <p class="intro">자료는 <strong>인스타그램 릴스 댓글에 키워드</strong>를 남기시면 DM으로 링크를 보내드려요.</p>
-
-    <div class="guide-chips">
-      <span class="chip">💑 신혼 돈관리</span>
-      <span class="chip">🏢 직장인 루틴</span>
-      <span class="chip">🌱 크리에이터 생활</span>
-      <span class="chip">✅ 체크리스트 자료</span>
-    </div>
-
-    <ol class="guide-steps">
-      <li><span>자료를 안내하는 <strong>릴스 댓글에 키워드</strong>를 남겨주세요.</span></li>
-      <li><span>DM으로 자료 링크를 보내드려요. 그 링크로 들어오시면 <strong>비밀번호 없이</strong> 바로 보실 수 있어요.</span></li>
-      <li><span>이 목록에서 여실 때는 비밀번호가 필요합니다.</span></li>
-    </ol>
-
-    <div class="guide-warn">⚠️ 아직 릴스를 못 보셨다면 <a href="https://www.instagram.com/happirr.now/" target="_blank" rel="noopener"><strong>인스타그램 @happirr.now</strong></a>에서 먼저 확인해 주세요.</div>
-
-    <div class="guide-tip"><span class="tip-label">TIP</span>DM으로 받은 링크는 저장해 두시면, 나중에 다시 열 때도 비밀번호 없이 바로 볼 수 있어요.</div>
-  </section>
-
-  <section class="guide-section" id="materials">
-    <div class="guide-label">02 · Materials</div>
-    <h2>💑 맞벌이 부부 자료 모음</h2>
-    <p class="intro">월급 관리와 자산 목표, 연말 점검부터 내 집 마련까지 한곳에 모아뒀어요.</p>
-
-    <!-- 새 자료는 아래 guide-material 패턴을 복사해 제목·설명·자료 링크·릴스 링크만 바꿔 추가하세요. 최신 자료가 가장 위에 오도록 맨 앞에 추가합니다. -->
-    <div class="guide-material">
-      <div class="tag">투자 ☆</div>
-      <h3>📈 적립식 ETF 투자 가이드</h3>
-      <p>월 30만 원씩 20년 모으면 얼마가 될까요?</p>
-      <div class="actions">
-        <a class="guide-btn small" href="etf-guide-tr94/">자료 열기 →</a>
-      </div>
-    </div>
-
-    <div class="guide-material">
-      <div class="tag">내 집 마련 ☆</div>
-      <h3>🏠 수도권 내 집 마련, 실패 확률을 줄이는 아파트 매수 기준 5가지</h3>
-      <p>1년 전 6억대에 산 집, 지금은 11억대. 저희가 본 기준 8가지예요.</p>
-      <div class="actions">
-        <a class="guide-btn small" href="home-buying-criteria-5-a7k2/">자료 열기 →</a>
-        <a class="guide-btn small outline" href="https://www.instagram.com/reel/DhAIITdSSxA/" target="_blank" rel="noopener">릴스 보기 ↗</a>
-      </div>
-    </div>
-
-    <div class="guide-material">
-      <div class="tag">연말 점검 ☆</div>
-      <h3>✅ 2026 맞벌이 부부의 12월 체크리스트 5가지</h3>
-      <p>놓치면 돈이 사라지는 12월 체크리스트예요.</p>
-      <div class="actions">
-        <a class="guide-btn small" href="dec-checklist-2026-tyv7/">자료 열기 →</a>
-        <a class="guide-btn small outline" href="https://www.instagram.com/reel/Dgm1VcVh91F/" target="_blank" rel="noopener">릴스 보기 ↗</a>
-      </div>
-    </div>
-
-    <p class="guide-idea">💡 새 자료가 올라오면 이 목록에도 하나씩 쌓아둘게요.</p>
-  </section>
-
 </main>
 
 <footer class="site">
@@ -110,5 +276,37 @@
 
 <a class="guide-top" href="#top" aria-label="맨 위로">↑</a>
 
+<script>
+  (() => {
+    const input = document.getElementById('material-search');
+    const cards = [...document.querySelectorAll('.material-card')];
+    const buttons = [...document.querySelectorAll('.filter-btn')];
+    const empty = document.getElementById('empty-state');
+    let category = 'all';
+
+    const normalize = (value) => value.toLocaleLowerCase('ko-KR').replace(/\s+/g, '');
+    const render = () => {
+      const query = normalize(input.value);
+      let visible = 0;
+      cards.forEach((card) => {
+        const matchesCategory = category === 'all' || card.dataset.category === category;
+        const matchesQuery = !query || normalize(card.textContent + ' ' + card.dataset.search).includes(query);
+        const show = matchesCategory && matchesQuery;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+      empty.classList.toggle('show', visible === 0);
+    };
+
+    input.addEventListener('input', render);
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        category = button.dataset.filter;
+        buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+        render();
+      });
+    });
+  })();
+</script>
 </body>
 </html>
