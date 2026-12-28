@@ -153,12 +153,62 @@
     .material-actions a { flex: 1 1 118px; }
     .material-card h3 { font-size: 17px; }
   }
-  @media (max-width: 480px) {
-    .archive-profile { flex-wrap: wrap; }
-    .archive-count { margin-left: 78px; }
-    .material-card { grid-template-columns: 1fr; }
-    .material-index { width: auto; height: 34px; justify-self: start; padding: 0 13px; }
-    .material-actions { grid-column: 1; }
+  /* 휴대폰 화면 */
+  @media (max-width: 640px) {
+    .archive-shell { padding-top: 16px; }
+
+    .archive-profile { position: relative; align-items: center; gap: 14px; padding: 20px 18px; border-radius: 24px; }
+    .archive-avatar { width: 66px; height: 66px; }
+    .archive-kicker { font-size: 10.5px; letter-spacing: .1em; gap: 5px; }
+    .archive-profile h1 { margin: 3px 0 4px; font-size: clamp(21px, 6.3vw, 26px); white-space: nowrap; }
+    .archive-profile p { font-size: 13.5px; line-height: 1.5; word-break: keep-all; }
+    .archive-count {
+      position: absolute; top: 14px; right: 14px; min-width: 0; margin: 0;
+      padding: 5px 11px; border-radius: 999px; box-shadow: none;
+    }
+    .archive-count strong { font-size: 13px; line-height: 1.3; }
+    .archive-count strong::after { content: "개"; }
+    .archive-count span { display: none; }
+
+    .howto { gap: 11px; margin-top: 12px; padding: 16px 14px 14px; }
+    .howto-title { padding-left: 4px; line-height: 1.2; }
+    .howto-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .howto-steps span {
+      flex-direction: column; justify-content: flex-start; gap: 6px; padding: 11px 6px 12px;
+      border-radius: 16px; text-align: center; font-size: 13px; line-height: 1.4; word-break: keep-all;
+    }
+    .howto-note { padding-left: 4px; }
+
+    .archive-tools { margin: 30px 0 14px; }
+    .archive-tools-head { display: flex; align-items: baseline; margin-bottom: 12px; }
+    .archive-tools-head p { margin: 0; font-size: 13px; }
+    .search-box input { padding: 12px 0; font-size: 16px; }
+    .search-box input::placeholder { font-size: 15px; }
+    .filter-row {
+      flex-wrap: nowrap; gap: 6px; margin: 12px -18px 0; padding: 0 18px 2px;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+    .filter-btn { flex: none; padding: 8px 12px; }
+
+    /* 번호와 분류를 한 줄에 두고, 제목부터는 카드 폭을 다 써요 */
+    .material-card { grid-template-columns: auto minmax(0, 1fr); gap: 0 9px; padding: 18px; border-radius: 22px; }
+    .material-card > div:nth-child(2) { display: contents; }
+    .material-index { width: auto; height: 28px; padding: 0 10px; border-radius: 10px; font-size: 15px; }
+    .material-tag { margin: 0; }
+    .material-card h3, .material-card p, .material-actions { grid-column: 1 / -1; }
+    .material-card h3 { margin: 11px 0 4px; font-size: 17px; word-break: keep-all; }
+    .material-card p { word-break: keep-all; }
+    .material-actions { flex-wrap: nowrap; margin-top: 14px; }
+    .material-actions a { flex: 1 1 0; padding: 11px 10px; }
+    .material-actions .open { box-shadow: none; }
+  }
+  @media (max-width: 350px) {
+    .archive-profile { gap: 12px; padding: 18px 14px; }
+    .archive-avatar { width: 54px; height: 54px; }
+    .archive-kicker { font-size: 9.5px; letter-spacing: .02em; }
+    .archive-profile h1 { font-size: 19px; }
+    .archive-count { top: 10px; right: 10px; padding: 3px 9px; }
   }
 </style>
 </head>
