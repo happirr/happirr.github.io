@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>우리 부부 돈 모으기 조합 찾기 · 해피르</title>
-<meta name="description" content="본업, 절약, N잡 중 우리 부부에게 맞는 2가지를 찾는 5분 체크표입니다.">
+<title>우리 부부 돈 모으기 전략 진단 테스트 · 해피르</title>
+<meta name="description" content="본업, 절약, N잡 중 우리 부부에게 맞는 2가지를 찾는 테스트입니다.">
 <link rel="icon" href="../../assets/profile.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../style.css?v=20261213-2231">
 <style>
@@ -21,8 +21,9 @@ section[id]{scroll-margin-top:90px}
 .who button{min-height:46px;border:0;border-radius:999px;background:none;color:var(--accent-dark);font:800 16px var(--font-body);cursor:pointer}
 .who button[aria-pressed="true"]{background:var(--accent);color:#fff}
 .box fieldset{border:0;margin:0;padding:0;min-width:0}
-.box legend{display:flex;align-items:center;gap:9px;padding:0;margin-bottom:10px;font-size:18px;font-weight:800}
-.badge{padding:2px 12px;border-radius:999px;background:var(--accent);color:#fff;font-size:15px;font-weight:800}
+.box legend{display:block;padding:0;margin-bottom:10px;font-size:17px;line-height:1.45;font-weight:800}
+.box legend span+span{display:block;margin-top:8px}
+.badge{display:inline-block;padding:2px 12px;border-radius:999px;background:var(--accent);color:#fff;font-size:15px;font-weight:800}
 article.material .check{display:flex;gap:11px;align-items:center;min-height:48px;margin:8px 0;padding:10px 14px;background:var(--soft);border:1px solid var(--line);border-radius:12px;font-size:16px;line-height:1.45;cursor:pointer}
 .check input{width:21px;height:21px;margin:0;accent-color:var(--accent);flex:none}
 .pbtn{appearance:none;display:block;width:100%;min-height:50px;margin-top:12px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:800 16px var(--font-body);cursor:pointer}
@@ -58,8 +59,8 @@ article.material .answer .hint{margin-top:12px;font-size:14px;color:var(--muted)
 <article class="material">
 <div class="guide-hero">
 <span class="guide-pill">💑 DM MATERIALS <span class="star">☆</span></span>
-<h1>우리 부부 돈 모으기<br><span class="hl">조합 찾기</span></h1>
-<p class="sub">본업, 절약, N잡.<br>셋 중 우리에게 맞는 2가지를 찾는 5분 체크표예요.</p>
+<h1>우리 부부 돈 모으기<br><span class="hl">전략 진단 테스트</span></h1>
+<p class="sub">본업, 절약, N잡.<br>셋 중 우리에게 맞는 2가지를 찾는 테스트예요.</p>
 <p class="meta">by. 해피르 @happirr.now <span class="star">☆</span></p>
 <p class="copyright">Copyright © 2027 해피르 (@happirr.now). All rights reserved.<br>이 자료의 저작권은 해피르에게 있으며, 사전 허가 없이 복사, 배포, 수정, 재업로드하는 것을 금지합니다.</p>
 </div>
@@ -122,16 +123,56 @@ article.material .answer .hint{margin-top:12px;font-size:14px;color:var(--muted)
 <script>
 (function () {
   var AREAS = [
-    { name: '본업', sub: '몸값 올리기', q: ['1~2년 안에 연봉을 올리거나 이직할 길이 있다', '성과를 내면 월급이나 보너스로 돌아온다', '같은 일을 하면서 더 받는 회사가 있다', '지금 일에서 더 키우고 싶은 능력이 있다', '공부나 이직 준비에 쓸 시간을 낼 수 있다'] },
-    { name: '절약', sub: '독하게 아끼기', q: ['고정비 말고도 줄일 수 있는 지출이 많다', '배달이나 외식을 지금보다 줄일 수 있다', '잘 안 쓰는 구독이나 비싼 요금제가 있다', '한동안 약속이나 여행을 줄여도 괜찮다', '아끼는 문제로 둘이 크게 다투지 않는다'] },
-    { name: 'N잡', sub: '부수입 만들기', q: ['퇴근 후 일주일에 5시간 이상 낼 수 있다', '돈을 받고 해줄 수 있는 일이 하나쯤 있다', '회사 규정상 부업을 해도 괜찮다', '처음 몇 달은 수입이 적어도 괜찮다', '주말에 일해도 버틸 체력이 있다'] }
+    {
+      "name": "본업",
+      "sub": "본업에 집중하면 소득을 더 높일 수 있는가?",
+      "q": [
+        "현재 직장에서 승진이나 연봉 인상의 기회가 있다.",
+        "이직을 통해 연봉을 높일 가능성이 있다.",
+        "성과에 따라 성과급이나 인센티브가 달라진다.",
+        "경력이 쌓일수록 내 직무의 시장 가치가 높아진다.",
+        "업무에 도움이 되는 자격증이나 기술을 습득할 여력이 있다.",
+        "본업에서 아직 발휘하지 못한 역량이 있다고 생각한다.",
+        "현재 직무나 업계에서 장기적으로 성장할 의향이 있다.",
+        "N잡에 시간을 쓰는 것보다 본업에 집중하는 것이 경제적으로 유리하다고 생각한다."
+      ]
+    },
+    {
+      "name": "절약",
+      "sub": "삶의 만족도를 낮추더라도 지출을 줄일 수 있는가?",
+      "q": [
+        "우리 부부의 소득 대비 저축률이 아쉽다고 느낀다.",
+        "줄이거나 대체할 수 있는 고정비가 있다.",
+        "배달, 외식, 카페 등에 쓰는 비용을 줄일 여지가 있다.",
+        "충동구매 또는 구매 후 후회하는 일이 종종 있다.",
+        "사용 빈도가 낮은 구독 서비스나 멤버십이 있다.",
+        "주거비, 자동차 유지비 등 큰 지출을 재검토할 여지가 있다.",
+        "배우자와 소비 기준을 맞추면 추가로 아낄 수 있다고 생각한다.",
+        "목표가 명확하다면 불필요한 소비를 줄여도 크게 스트레스받지 않는다."
+      ]
+    },
+    {
+      "name": "N잡",
+      "sub": "본업 이외의 새로운 수입원을 만들 수 있는가?",
+      "q": [
+        "퇴근 후나 주말에 꾸준히 활용할 수 있는 시간이 있다.",
+        "본업을 마친 후에도 추가 활동을 할 체력과 에너지가 있다.",
+        "다른 사람에게 제공할 수 있는 지식, 기술, 경험이 있다.",
+        "수익화해 보고 싶은 취미나 관심사가 있다.",
+        "새로운 기술이나 플랫폼을 배우는 데 거부감이 없다.",
+        "당장 수익이 나지 않아도 꾸준히 시도할 의향이 있다.",
+        "고정된 월급 외에 새로운 수입원을 만들고 싶은 욕구가 크다.",
+        "본업과 건강, 부부관계를 해치지 않으면서 N잡을 할 수 있다."
+      ]
+    }
   ];
   var COMBOS = {
     '01': { f: '시간이 부족한 맞벌이 부부', w: '본업에서 더 받고, 새는 돈을 막아요.', t: ['올해 내가 낸 성과 3가지 적어두기', '안 쓰는 구독이나 요금제 1개 정리하기', '한 달 배달·외식 횟수 정하기'] },
     '12': { f: '당장 연봉을 올리기 어려운 부부', w: '지출을 먼저 줄이고, 남는 시간에 부수입을 만들어요.', t: ['이번 달에 줄일 지출 1개 정하기', '해볼 부업 1개 고르고 회사 규정 확인하기', '일주일에 5시간, 부업 시간 정해두기'] },
     '02': { f: '이미 많이 아끼고 있는 부부', w: '무리해서 더 아끼기보다, 들어오는 돈을 늘려요.', t: ['같은 일 채용 공고 3개 보고 연봉 비교하기', '본업 경험을 살릴 부업 1개 고르기', '더 번 돈을 모을 통장 따로 정하기'] }
   };
-  var KEY = 'happirr-couple-money-check';
+  var MAX = AREAS[0].q.length * 2; /* 둘이 합친 만점 */
+  var KEY = 'happirr-couple-money-check-2';
   var $ = function (id) { return document.getElementById(id); };
   var who = 0, state;
   function blank() { return { c: [{}, {}], pick: '', done: {}, f: ['', '', ''] }; }
@@ -180,8 +221,8 @@ article.material .answer .hint{margin-top:12px;font-size:14px;color:var(--muted)
     $('bars').textContent = '';
     AREAS.forEach(function (a, i) {
       var r = el('div', 'bar' + (key.indexOf(i) >= 0 ? ' on' : '')), t = el('div', 't'), f = el('i');
-      f.style.width = s[i] * 10 + '%'; t.append(f);
-      r.append(el('span', '', a.name), t, el('output', '', s[i] + ' / 10')); $('bars').append(r);
+      f.style.width = s[i] / MAX * 100 + '%'; t.append(f);
+      r.append(el('span', '', a.name), t, el('output', '', s[i] + ' / ' + MAX)); $('bars').append(r);
     });
     $('empty').hidden = opts.length > 0;
     $('tie').hidden = opts.length < 2;
