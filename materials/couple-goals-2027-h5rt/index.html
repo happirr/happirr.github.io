@@ -48,6 +48,8 @@ article.material{word-break:keep-all;overflow-wrap:break-word;padding-bottom:70p
 .btns button{min-height:52px;border-radius:14px;border:1px solid var(--accent-dark);background:#fbf9f8;color:var(--accent-dark);font:inherit;font-weight:800;font-size:16px;cursor:pointer;padding:8px 14px;line-height:1.35}
 .btns .p{background:var(--accent-dark);color:#fff}.btns button:disabled{opacity:.45;cursor:default}
 .btns small{display:block;font-weight:500;font-size:13px}
+.pv{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:16px}
+article.material .dl{display:flex;align-items:center;justify-content:center;min-height:52px;padding:8px 14px;border-radius:14px;background:var(--accent-dark);color:#fff;font-weight:800;font-size:16px;text-decoration:none;text-align:center}
 .note{margin:12px 2px 0!important;color:var(--muted);font-size:13.5px!important;line-height:1.6}
 .link{border:0;background:none;padding:10px 2px;font:inherit;font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .match{margin-top:14px;padding:20px 18px;border-radius:18px;background:var(--accent-dark);color:#fff}
@@ -55,7 +57,7 @@ article.material{word-break:keep-all;overflow-wrap:break-word;padding-bottom:70p
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;justify-content:center;gap:16px;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:#fbf9f8;border-top:1px solid var(--line);font-size:15px;font-weight:700}
 .bar a{padding:11px 20px;border-radius:999px;background:var(--accent-dark);color:#fff;text-decoration:none}
 article.material .guide-hero p{margin-left:auto;margin-right:auto}.how li{max-width:none}
-.cat,#mine,#match{scroll-margin-top:96px}
+.cat,#mine,#match,#print{scroll-margin-top:96px}
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:40;width:max-content;max-width:calc(100vw - 36px);padding:12px 18px;border-radius:14px;background:#20302a;color:#fff;font-size:15px;line-height:1.45;text-align:center}
 #manual{width:100%;height:170px;margin-top:10px;font:inherit;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:12px}
 [hidden]{display:none!important}
@@ -100,6 +102,14 @@ footer.site{padding-bottom:90px}
 <p class="note">체크와 빈칸 내용은 지금 쓰는 기기에만 저장돼요. 해피르에게는 보이지 않아요. 링크에는 고른 항목만 담기고, 빈칸에 쓴 금액은 담기지 않아요.</p>
 <p class="note">연금저축·IRP는 그해 12월 31일까지 넣은 돈만 세액공제 대상이에요.</p>
 <button type="button" class="link" id="reset">처음부터 다시 고르기</button>
+</section>
+<section class="guide-section" id="print">
+<div class="guide-label">Print</div>
+<h2>🖨️ 종이에 적고 싶다면</h2>
+<p class="intro">A4로 인쇄해서 쓰는 부부 목표 시트예요. 1쪽은 두 장 뽑아서 한 장씩 나눠 가지고, 2쪽에는 둘이 정한 목표를 적어 냉장고에 붙여두세요.</p>
+<img class="pv" src="sheet.jpg" width="1200" height="696" loading="lazy" alt="부부 목표 시트 미리보기. 1쪽은 목표 고르기, 2쪽은 우리 집 올해 목표와 12개월 체크표">
+<div class="btns"><a class="dl" href="couple-goals-2027.pdf" download="happirr-2027-couple-goals.pdf">부부 목표 시트 다운받기 (PDF, A4 2쪽)</a></div>
+<p class="note">인스타그램 안에서 다운로드가 안 되면, 화면 위쪽의 ⋯ 메뉴에서 외부 브라우저로 연 다음 다시 눌러주세요.</p>
 </section>
 </article>
 </main>
