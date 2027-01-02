@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>2027 부부 목표 고르기 · 해피르</title>
+<meta name="description" content="부부가 같이 고르는 올해 목표 40가지. 체크하면 내 목록이 만들어지고, 복사해서 배우자에게 보낼 수 있어요.">
+<meta property="og:title" content="2027 부부 목표 고르기">
+<meta property="og:description" content="각자 고르고, 겹친 목표부터 시작해요.">
+<link rel="icon" href="../../assets/profile.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../style.css?v=20261213-2231">
+<style>
+article.material{word-break:keep-all;overflow-wrap:break-word;padding-bottom:70px}
+.guide-hero p.copyright{margin:14px auto 20px;padding:12px 16px;text-align:center;font-size:13px!important;line-height:1.6;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:12px}
+.how{list-style:none;counter-reset:h;margin:0;padding:6px 18px;border:1px solid var(--line);border-radius:16px;background:#fbf9f8}
+.how li{counter-increment:h;position:relative;padding:12px 0 12px 38px;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.how li:last-child{border:0}.how li:before{content:counter(h);position:absolute;left:0;top:12px;width:25px;height:25px;border-radius:50%;background:var(--accent-dark);color:#fff;font-size:13px;font-weight:700;line-height:25px;text-align:center}
+.who{display:flex;align-items:center;gap:10px;margin:22px 0 0;font-weight:700}
+.who button{flex:1;min-height:48px;border:1px solid var(--line);border-radius:12px;background:#fbf9f8;font:inherit;color:var(--ink);cursor:pointer}
+.who button[aria-pressed=true]{background:var(--accent-dark);border-color:var(--accent-dark);color:#fff}
+.secret{margin:0 0 14px;padding:16px 18px;border-radius:16px;background:var(--point-soft);line-height:1.6}
+.secret b{display:block;font-size:17px}
+.cat{margin-top:40px}.cat .intro{margin-bottom:12px}
+.it{border:1px solid var(--line);border-radius:14px;background:#fbf9f8;margin:8px 0;padding:0 16px 13px 50px;position:relative}
+.it label{display:block;margin:0 -16px 0 -50px;padding:13px 16px 2px 50px;cursor:pointer;font-size:16.5px;line-height:1.45}
+.it input[type=checkbox]{position:absolute;left:16px;top:15px;width:21px;height:21px;margin:0;accent-color:var(--accent-dark)}
+.it p{margin:0!important;color:var(--muted);font-size:15px!important;line-height:1.7}
+.it.on{background:#e3ece7;border-color:var(--accent)}
+.it p input{font:inherit;font-size:16px;color:var(--ink);font-weight:700;text-align:center;border:0;border-bottom:1.5px solid var(--muted);border-radius:0;background:none;padding:3px 2px;margin:0 3px;min-width:0}
+.it .s{width:46px}.it .m{width:82px}.it .w{width:min(190px,56vw);text-align:left}
+.it p input:focus{outline:0;border-color:var(--point);background:#fff}
+:is(.it input[type=checkbox],button,.btns a):focus-visible{outline:3px solid var(--point);outline-offset:2px}
+.sheet{margin-top:14px;padding:20px 18px;border:1.5px solid var(--accent-dark);border-radius:18px;background:#fbf9f8}
+.sheet h3{margin:0 0 4px!important;font-size:19px!important}.sheet .cnt{margin:0 0 6px;color:var(--muted);font-size:14px}
+.sheet h4{margin:18px 0 2px;font-size:14px;color:var(--accent-dark)}
+.sheet ul{list-style:none;margin:0;padding:0!important}
+.sheet li{display:flex;align-items:center;gap:8px;margin:0!important;border-bottom:1px solid var(--line);min-height:50px;line-height:1.4}
+.sheet li span{flex:1;padding:8px 0}.sheet li small{display:block;color:var(--muted);font-size:13.5px}
+.star{flex:none}
+.sheet li button{flex:none;min-width:74px;min-height:38px;border:1px solid var(--line);border-radius:999px;background:none;font:inherit;font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer}
+.sheet li button[aria-pressed=true]{background:var(--point-dark);border-color:var(--point-dark);color:#fff}
+.bars{margin:20px 0 0;padding-top:16px;border-top:1px dashed var(--line)}.bars p{margin:0 0 8px!important;font-size:14px!important;font-weight:700}
+.bars div{display:grid;grid-template-columns:98px 1fr 32px;gap:8px;align-items:center;font-size:13.5px;height:25px}
+.bars i{display:block;height:10px;border-radius:5px;background:var(--soft);overflow:hidden}.bars i u{display:block;height:100%;border-radius:5px;background:var(--accent);transition:width .25s}
+.bars em{font-style:normal;text-align:right;color:var(--muted)}
+.btns{display:grid;gap:9px;margin-top:14px}
+.btns button{min-height:52px;border-radius:14px;border:1px solid var(--accent-dark);background:#fbf9f8;color:var(--accent-dark);font:inherit;font-weight:800;font-size:16px;cursor:pointer;padding:8px 14px;line-height:1.35}
+.btns .p{background:var(--accent-dark);color:#fff}.btns button:disabled{opacity:.45;cursor:default}
+.btns small{display:block;font-weight:500;font-size:13px}
+.note{margin:12px 2px 0!important;color:var(--muted);font-size:13.5px!important;line-height:1.6}
+.link{border:0;background:none;padding:10px 2px;font:inherit;font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.match{margin-top:14px;padding:20px 18px;border-radius:18px;background:var(--accent-dark);color:#fff}
+.match h3{margin:0 0 8px!important;color:#fff;font-size:20px!important}.match ul{margin:0 0 4px;padding-left:20px}.match h4{margin:16px 0 4px;font-size:14px;opacity:.85}.match li{margin:5px 0;line-height:1.45}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;justify-content:center;gap:16px;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:#fbf9f8;border-top:1px solid var(--line);font-size:15px;font-weight:700}
+.bar a{padding:11px 20px;border-radius:999px;background:var(--accent-dark);color:#fff;text-decoration:none}
+article.material .guide-hero p{margin-left:auto;margin-right:auto}.how li{max-width:none}
+.cat,#mine,#match{scroll-margin-top:96px}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:40;width:max-content;max-width:calc(100vw - 36px);padding:12px 18px;border-radius:14px;background:#20302a;color:#fff;font-size:15px;line-height:1.45;text-align:center}
+#manual{width:100%;height:170px;margin-top:10px;font:inherit;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:12px}
+[hidden]{display:none!important}
+footer.site{padding-bottom:90px}
+</style>
+</head>
+<body class="guide-page" id="top">
+<header class="site"><div class="wrap">
+<a class="logo" href="../../">해피르 <span>@happirr.now</span></a>
+<nav class="main"><a href="../">자료 목록</a> <a href="https://www.instagram.com/happirr.now/" target="_blank" rel="noopener">인스타그램</a></nav>
+</div></header>
+<main class="wrap guide">
+<article class="material">
+<div class="guide-hero">
+<span class="guide-pill">🤍 2027 COUPLE GOALS <span class="star">☆</span></span>
+<h1>2027 <span class="hl">부부 목표</span> 고르기</h1>
+<p class="sub">새해 목표, 혼자 세우지 마세요.<br>각자 고르고 겹친 것부터 시작해요.</p>
+<p class="meta">by. 해피르 @happirr.now · 작성일 2027-01-02 <span class="star">☆</span></p>
+<p class="copyright">Copyright © 2027 해피르 (@happirr.now). All rights reserved.<br>이 자료의 저작권은 해피르에게 있으며, 사전 허가 없이 복사, 배포, 수정, 재업로드하는 것을 금지합니다.<br>부부끼리 링크와 내 목록을 주고받는 건 얼마든지 괜찮아요.</p>
+</div>
+<div class="secret" id="secret" hidden><b></b><span></span></div>
+<ol class="how" id="how">
+<li>마음에 드는 목표에 체크해요. 빈칸은 나중에 채워도 돼요.</li>
+<li>아래에 만들어진 내 목록에서 <b>꼭 할 것 3개</b>를 골라요.</li>
+<li>배우자에게 보내고, 겹친 목표부터 시작해요.</li>
+</ol>
+<div class="who" role="group" aria-label="나는 누구인가요"><span>나는</span><button type="button" data-w="w" aria-pressed="false">아내</button><button type="button" data-w="h" aria-pressed="false">남편</button></div>
+<section class="guide-section cat" id="c1" data-cat="💰 돈 모으기"><h2>💰 돈 모으기</h2><p class="intro">빈칸에 우리 집 숫자를 넣어보세요</p><div class="it" data-i="0"><label><input type="checkbox"><b>올해 순자산 목표 정하기</b></label><p>12월 31일까지 <input type="text" class="m" inputmode="numeric" maxlength="7" aria-label="올해 순자산 목표 정하기 빈칸" autocomplete="off">만 원</p></div><div class="it" data-i="1"><label><input type="checkbox"><b>월급 들어오면 먼저 떼기</b></label><p>둘이 합쳐 월급의 <input type="text" class="s" inputmode="numeric" maxlength="7" aria-label="월급 들어오면 먼저 떼기 빈칸" autocomplete="off">%</p></div><div class="it" data-i="2"><label><input type="checkbox"><b>부부 비상금 만들기</b></label><p>생활비 <input type="text" class="s" inputmode="numeric" maxlength="7" aria-label="부부 비상금 만들기 빈칸" autocomplete="off">개월 치</p></div><div class="it" data-i="3"><label><input type="checkbox"><b>매달 자산 점검하기</b></label><p>매달 <input type="text" class="s" inputmode="numeric" maxlength="7" aria-label="매달 자산 점검하기 빈칸" autocomplete="off">일, 30분만</p></div><div class="it" data-i="4"><label><input type="checkbox"><b>연금저축·IRP 넣을 돈 정하기</b></label><p>12월 31일까지 <input type="text" class="m" inputmode="numeric" maxlength="7" aria-label="연금저축·IRP 넣을 돈 정하기 빈칸" autocomplete="off">만 원</p></div></section><section class="guide-section cat" id="c2" data-cat="🛒 잘 쓰기"><h2>🛒 잘 쓰기</h2><p class="intro">무조건 아끼기보다 기준부터 맞춰요</p><div class="it" data-i="5"><label><input type="checkbox"><b>한 달 생활비 정하기</b></label><p>한 달에 <input type="text" class="m" inputmode="numeric" maxlength="7" aria-label="한 달 생활비 정하기 빈칸" autocomplete="off">만 원</p></div><div class="it" data-i="6"><label><input type="checkbox"><b>안 쓰는 구독 정리하기</b></label><p>오늘 카드 내역부터 보기</p></div><div class="it" data-i="7"><label><input type="checkbox"><b>큰돈은 상의하고 쓰기</b></label><p><input type="text" class="m" inputmode="numeric" maxlength="7" aria-label="큰돈은 상의하고 쓰기 빈칸" autocomplete="off">만 원부터</p></div><div class="it" data-i="8"><label><input type="checkbox"><b>성과급 쓸 곳 미리 정하기</b></label><p>통장에 들어오기 전에</p></div><div class="it" data-i="9"><label><input type="checkbox"><b>아낄 곳, 안 아낄 곳 정하기</b></label><p>각자 하나씩</p></div></section><section class="guide-section cat" id="c3" data-cat="💪 건강"><h2>💪 건강</h2><p class="intro">돈보다 먼저 챙길 것</p><div class="it" data-i="10"><label><input type="checkbox"><b>같이 운동하기</b></label><p>일주일에 <input type="text" class="s" inputmode="numeric" maxlength="7" aria-label="같이 운동하기 빈칸" autocomplete="off">번</p></div><div class="it" data-i="11"><label><input type="checkbox"><b>저녁 먹고 산책하기</b></label><p>15분만</p></div><div class="it" data-i="12"><label><input type="checkbox"><b>건강검진 같이 예약하기</b></label><p><input type="text" class="s" inputmode="numeric" maxlength="7" aria-label="건강검진 같이 예약하기 빈칸" autocomplete="off">월에</p></div><div class="it" data-i="13"><label><input type="checkbox"><b>주말 집밥 해 먹기</b></label><p>배달 한 번 줄이기</p></div><div class="it" data-i="14"><label><input type="checkbox"><b>자는 시간 정하기</b></label><p>밤 <input type="text" class="s" inputmode="numeric" maxlength="7" aria-label="자는 시간 정하기 빈칸" autocomplete="off">시</p></div></section><section class="guide-section cat" id="c4" data-cat="❤️ 부부 사이"><h2>❤️ 부부 사이</h2><p class="intro">바쁜 맞벌이일수록 시간을 미리 빼둬요</p><div class="it" data-i="15"><label><input type="checkbox"><b>한 달에 한 번 데이트하기</b></label><p>날짜부터 잡기</p></div><div class="it" data-i="16"><label><input type="checkbox"><b>하루 한 번 고맙다고 말하기</b></label><p>사소한 것도</p></div><div class="it" data-i="17"><label><input type="checkbox"><b>자기 전 15분 대화하기</b></label><p>휴대폰 없이</p></div><div class="it" data-i="18"><label><input type="checkbox"><b>혼자만의 시간 주기</b></label><p>한 달에 <input type="text" class="s" inputmode="numeric" maxlength="7" aria-label="혼자만의 시간 주기 빈칸" autocomplete="off">번</p></div><div class="it" data-i="19"><label><input type="checkbox"><b>돈 얘기로 싸울 때 규칙 만들기</b></label><p>예) 하루 쉬고 다시 얘기하기</p></div></section><section class="guide-section cat" id="c5" data-cat="📚 성장"><h2>📚 성장</h2><p class="intro">똑같은 걸 할 필요는 없어요</p><div class="it" data-i="20"><label><input type="checkbox"><b>한 달에 책 한 권 읽기</b></label><p>좋았던 문장 하나씩 공유</p></div><div class="it" data-i="21"><label><input type="checkbox"><b>배우고 싶은 것 시작하기</b></label><p>나는 <input type="text" class="w"  maxlength="20" aria-label="배우고 싶은 것 시작하기 빈칸" autocomplete="off"></p></div><div class="it" data-i="22"><label><input type="checkbox"><b>월급 밖 수입 만들기</b></label><p>첫 목표는 <input type="text" class="m" inputmode="numeric" maxlength="7" aria-label="월급 밖 수입 만들기 빈칸" autocomplete="off">만 원</p></div><div class="it" data-i="23"><label><input type="checkbox"><b>커리어 목표 말해주기</b></label><p>도와줄 일도 하나씩</p></div><div class="it" data-i="24"><label><input type="checkbox"><b>주말에 경제 뉴스 얘기하기</b></label><p>각자 하나씩 골라서</p></div></section><section class="guide-section cat" id="c6" data-cat="✈️ 여행·경험"><h2>✈️ 여행·경험</h2><p class="intro">비싼 것 말고 기억에 남는 걸로</p><div class="it" data-i="25"><label><input type="checkbox"><b>가고 싶던 나라 가기</b></label><p>올해는 <input type="text" class="w"  maxlength="20" aria-label="가고 싶던 나라 가기 빈칸" autocomplete="off"></p></div><div class="it" data-i="26"><label><input type="checkbox"><b>국내 소도시 여행하기</b></label><p>분기마다 한 곳</p></div><div class="it" data-i="27"><label><input type="checkbox"><b>같이 할 취미 만들기</b></label><p>일단 한 번 체험해 보기</p></div><div class="it" data-i="28"><label><input type="checkbox"><b>돈 안 드는 데이트 코스 찾기</b></label><p>우리 동네에서</p></div><div class="it" data-i="29"><label><input type="checkbox"><b>매달 둘이 사진 찍기</b></label><p>12월에 12장 모아 보기</p></div></section><section class="guide-section cat" id="c7" data-cat="🏡 집"><h2>🏡 집</h2><p class="intro">둘 다 일하는데 집안일은 누가?</p><div class="it" data-i="30"><label><input type="checkbox"><b>집안일 다시 나누기</b></label><p>개수 말고 걸리는 시간으로</p></div><div class="it" data-i="31"><label><input type="checkbox"><b>매달 한 공간 정리하기</b></label><p>안 쓰는 건 중고로 팔기</p></div><div class="it" data-i="32"><label><input type="checkbox"><b>일주일 식단 짜기</b></label><p>장보기 전에</p></div><div class="it" data-i="33"><label><input type="checkbox"><b>양가 부모님과 추억 만들기</b></label><p>만날 날 미리 잡기</p></div><div class="it" data-i="34"><label><input type="checkbox"><b>다음 집 조건 정하기</b></label><p>포기 못 하는 것 3가지</p></div></section><section class="guide-section cat" id="c8" data-cat="🌱 미래"><h2>🌱 미래</h2><p class="intro">한 번쯤 꼭 물어봐야 하는 것</p><div class="it" data-i="35"><label><input type="checkbox"><b>5년 뒤 모습 그려보기</b></label><p>어디서 어떻게 살지</p></div><div class="it" data-i="36"><label><input type="checkbox"><b>은퇴 나이와 생활비 정하기</b></label><p><input type="text" class="s" inputmode="numeric" maxlength="7" aria-label="은퇴 나이와 생활비 정하기 빈칸" autocomplete="off">살, 한 달 <input type="text" class="m" inputmode="numeric" maxlength="7" aria-label="은퇴 나이와 생활비 정하기 빈칸" autocomplete="off">만 원</p></div><div class="it" data-i="37"><label><input type="checkbox"><b>인생에서 중요한 것 3가지 적기</b></label><p>따로 적고 바꿔 보기</p></div><div class="it" data-i="38"><label><input type="checkbox"><b>분기마다 고민 나누기</b></label><p>1·4·7·10월에</p></div><div class="it" data-i="39"><label><input type="checkbox"><b>연말에 한 해 돌아보기</b></label><p>12월 <input type="text" class="s" inputmode="numeric" maxlength="7" aria-label="연말에 한 해 돌아보기 빈칸" autocomplete="off">일 예약</p></div></section>
+<section class="guide-section" id="mine">
+<div class="guide-label">My list</div>
+<h2>📝 내가 고른 목표</h2>
+<div class="sheet"><h3 id="ttl"></h3><p class="cnt" id="cnt"></p><div id="list"></div><div class="bars" id="bars" hidden></div></div>
+<div class="btns">
+<button type="button" class="p" id="cmp" hidden>다 골랐어요! 겹친 목표 보기</button>
+<button type="button" class="p" id="send">배우자에게 보내기</button>
+<button type="button" id="copy">내 목록 복사하기</button>
+<button type="button" id="hide">내 목록은 숨기고 링크만 보내기<small>배우자가 다 고른 뒤에 겹친 목표를 볼 수 있어요</small></button>
+</div>
+<textarea id="manual" readonly hidden aria-label="복사할 내용"></textarea>
+<div class="match" id="match" tabindex="-1" hidden></div>
+<div class="btns"><button type="button" id="cmpcopy" hidden>겹친 결과 복사하기</button></div>
+<p class="note">체크와 빈칸 내용은 지금 쓰는 기기에만 저장돼요. 해피르에게는 보이지 않아요. 링크에는 고른 항목만 담기고, 빈칸에 쓴 금액은 담기지 않아요.</p>
+<p class="note">연금저축·IRP는 그해 12월 31일까지 넣은 돈만 세액공제 대상이에요.</p>
+<button type="button" class="link" id="reset">처음부터 다시 고르기</button>
+</section>
+</article>
+</main>
+<footer class="site"><div class="wrap">
+<span class="slogan">맞벌이 부부, 돈 벌고 쓰고 굴리기 ☆</span>
+<span>© 해피르 @happirr.now</span>
+<span><a href="https://www.instagram.com/happirr.now/" target="_blank" rel="noopener">인스타그램</a></span>
+</div></footer>
+<div class="bar"><span id="bn" aria-live="polite"></span><a href="#mine">내 목록 보기</a></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},KEY='happirr-couple-goals-2027';
+var els=[].slice.call(document.querySelectorAll('.it')),cats=[].slice.call(document.querySelectorAll('.cat'));
+var items=els.map(function(e){return{e:e,c:e.querySelector('[type=checkbox]'),t:e.querySelector('b').textContent,f:[].slice.call(e.querySelectorAll('p input')),k:cats.indexOf(e.parentNode)}});
+var st={who:'',on:[],star:[],v:{}},mate=null;
+try{var q=JSON.parse(localStorage.getItem(KEY));if(q&&Array.isArray(q.on)&&Array.isArray(q.star))st={who:q.who||'',on:q.on,star:q.star,v:q.v||{}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function num(s){return /^\d{4,}$/.test(s)?Number(s).toLocaleString('ko-KR'):s}
+/* 빈칸을 채운 설명 글 */
+function desc(x){var s='',i=0;x.e.querySelector('p').childNodes.forEach(function(n){if(n.nodeType==3)s+=n.data;else{s+=num(n.value.trim())||'___';i++}});return s.trim()}
+function me(){return st.who=='w'?'아내':st.who=='h'?'남편':''}
+function you(){return st.who=='w'?'남편':st.who=='h'?'아내':'배우자'}
+/* 고른 번호를 짧은 글자로 바꿔 링크에 담기: 40칸을 20칸씩 나눔 */
+function enc(a){var p=[0,0];a.forEach(function(i){p[i<20?0:1]+=Math.pow(2,i%20)});return p[0].toString(36)+'.'+p[1].toString(36)}
+function dec(s){var r=[];s.split('.').forEach(function(h,j){var n=parseInt(h,36)||0;for(var i=0;i<20;i++)if(Math.floor(n/Math.pow(2,i))%2)r.push(j*20+i)});return r}
+function base(){return location.href.split('#')[0].split('?')[0]}
+function link(){return base()+'#m='+(st.who||'x')+'-'+enc(st.on)}
+function readMate(){var m=location.hash.match(/^#m=([whx])-([0-9a-z]{1,5}\.[0-9a-z]{1,5})$/);if(!m)return;var p=dec(m[2]);if(!p.length)return;mate={who:m[1],on:p};
+ var n=m[1]=='w'?'아내':m[1]=='h'?'남편':'배우자';$('secret').hidden=false;$('secret').querySelector('b').textContent='💌 '+n+(m[1]=='h'?'이':'가')+' 먼저 '+p.length+'개를 골랐어요';
+ $('secret').querySelector('span').textContent='뭘 골랐는지는 아직 비밀이에요. 내 목표를 다 고른 다음 맨 아래에서 겹친 목표를 확인하세요.';
+ $('cmp').hidden=false;$('send').className='';if(!st.who&&m[1]!='x')st.who=m[1]=='w'?'h':'w'}
+function li(x,i){var l=document.createElement('li'),s=document.createElement('span'),d=document.createElement('small'),b=document.createElement('button'),on=st.star.indexOf(i)>=0;
+ s.textContent=x.t;d.textContent=desc(x);s.appendChild(d);b.type='button';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',x.t+' 꼭 할 것으로 고르기');b.textContent=on?'★ 꼭!':'☆ 꼭';b.dataset.s=i;l.appendChild(s);l.appendChild(b);return l}
+function draw(){
+ st.on.sort(function(a,b){return a-b});st.star=st.star.filter(function(i){return st.on.indexOf(i)>=0});
+ items.forEach(function(x,i){var o=st.on.indexOf(i)>=0;x.c.checked=o;x.e.classList.toggle('on',o)});
+ [].forEach.call(document.querySelectorAll('.who button'),function(b){b.setAttribute('aria-pressed',b.dataset.w==st.who)});
+ var n=st.on.length,L=$('list');L.textContent='';
+ $('ttl').textContent='2027년 '+(me()?me()+'의 ':'내 ')+'목표';
+ $('cnt').textContent=n?n+'개 골랐어요 · 꼭 할 것 '+st.star.length+'/3':'아직 고른 목표가 없어요. 위에서 하나씩 체크해 보세요.';
+ cats.forEach(function(c,k){var a=st.on.filter(function(i){return items[i].k==k});if(!a.length)return;var h=document.createElement('h4'),u=document.createElement('ul');h.textContent=c.dataset.cat;a.forEach(function(i){u.appendChild(li(items[i],i))});L.appendChild(h);L.appendChild(u)});
+ var B=$('bars');B.hidden=!n;B.innerHTML='<p>나는 어디에 마음이 가 있을까?</p>'+cats.map(function(c,k){var m=st.on.filter(function(i){return items[i].k==k}).length;return '<div><span>'+c.dataset.cat+'</span><i><u style="width:'+m*20+'%"></u></i><em>'+m+'개</em></div>'}).join('');
+ $('bn').textContent=n?n+'개 골랐어요':'목표를 골라보세요';
+ $('send').textContent=you()+'에게 보내기';
+ ['send','copy','hide','cmp'].forEach(function(i){$(i).disabled=!n});
+ $('match').hidden=true;$('cmpcopy').hidden=true;$('manual').hidden=true;save()}
+var tm;function toast(s){var t=$('toast');t.textContent=s;t.hidden=false;clearTimeout(tm);tm=setTimeout(function(){t.hidden=true},2800)}
+function line(i){return '☑️ '+items[i].t+' ('+desc(items[i])+')'}
+function text(){var s='🤍 2027년 '+(me()?me()+'의 ':'내 ')+'목표\n';
+ if(st.star.length)s+='\n⭐ 꼭 하고 싶은 것\n'+st.star.slice().sort(function(a,b){return a-b}).map(line).join('\n')+'\n';
+ cats.forEach(function(c,k){var a=st.on.filter(function(i){return items[i].k==k&&st.star.indexOf(i)<0});if(a.length)s+='\n'+c.dataset.cat+'\n'+a.map(line).join('\n')+'\n'});
+ return s+'\n'+(st.who?you()+'도 ':'너도 ')+'골라줘! 겹친 것부터 같이 하자 👇\n'+link()}
+function copy(s,ok){function old(){var a=document.createElement('textarea');a.value=s;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.appendChild(a);a.select();a.setSelectionRange(0,s.length);var r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();
+  if(r)toast(ok);else{var m=$('manual');m.value=s;m.hidden=false;m.focus();m.select();toast('아래 글을 길게 눌러 복사해 주세요')}}
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(s).then(function(){toast(ok)},old);else old()}
+function share(s){var ok='복사했어요! '+you()+' 카톡에 붙여넣어 주세요';if(navigator.share&&matchMedia('(pointer:coarse)').matches)navigator.share({text:s}).catch(function(e){if(e.name!='AbortError')copy(s,ok)});else copy(s,ok)}
+items.forEach(function(x,i){(st.v[i]||[]).forEach(function(v,j){if(x.f[j])x.f[j].value=v});
+ x.c.addEventListener('change',function(){if(x.c.checked)st.on.push(i);else st.on=st.on.filter(function(j){return j!=i});draw()});
+ x.f.forEach(function(f){f.addEventListener('input',function(){st.v[i]=x.f.map(function(q){return q.value});if(f.value.trim()&&st.on.indexOf(i)<0)st.on.push(i);draw()})})});
+document.querySelector('.who').addEventListener('click',function(e){var w=e.target.dataset.w;if(w){st.who=st.who==w?'':w;draw()}});
+$('list').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=+b.dataset.s,p=st.star.indexOf(i);if(p>=0)st.star.splice(p,1);else if(st.star.length>=3)return toast('꼭 할 것은 3개까지만 골라요');else st.star.push(i);draw();var q=document.querySelector('[data-s="'+i+'"]');if(q)q.focus({preventScroll:true})});
+$('send').onclick=function(){share(text())};
+$('copy').onclick=function(){copy(text(),'목록을 복사했어요!')};
+$('hide').onclick=function(){share('💌 2027년 우리 목표, 나는 '+st.on.length+'개 골랐어!\n뭘 골랐는지는 비밀. '+(st.who?you()+'도 ':'너도 ')+'골라봐 👇\n'+link())};
+function parts(){var h=function(a,i){return a.indexOf(i)>=0};return{b:st.on.filter(function(i){return h(mate.on,i)}),m:st.on.filter(function(i){return !h(mate.on,i)}),y:mate.on.filter(function(i){return !h(st.on,i)})}}
+$('cmp').onclick=function(){var p=parts(),M=$('match'),ul=function(a){return '<ul>'+a.map(function(i){return '<li>'+items[i].t+'</li>'}).join('')+'</ul>'};
+ M.innerHTML=(p.b.length?'<h3>🎉 '+p.b.length+'개가 겹쳤어요!</h3>'+ul(p.b)+'<p>올해 우리 집 1순위예요. 이번 주에 할 일 하나만 바로 정해보세요.</p>':'<h3>하나도 안 겹쳤어요 😂</h3><p>괜찮아요. 서로 뭘 중요하게 생각하는지 알게 됐잖아요. 각자 1개씩 고르고, 상의해서 1개만 더 정해보세요.</p>')+(p.m.length?'<h4>나만 고른 것</h4>'+ul(p.m):'')+(p.y.length?'<h4>'+you()+'만 고른 것</h4>'+ul(p.y):'');
+ M.hidden=false;$('cmpcopy').hidden=false;M.focus({preventScroll:true});M.scrollIntoView({behavior:'smooth',block:'start'})};
+$('cmpcopy').onclick=function(){var p=parts(),f=function(a){return a.map(function(i){return '· '+items[i].t}).join('\n')};copy('🤍 2027년 우리 부부 목표\n\n'+(p.b.length?'🎉 겹친 목표 '+p.b.length+'개\n'+f(p.b):'겹친 목표는 없었어요 😂')+(p.m.length?'\n\n'+(me()||'나')+'만 고른 것\n'+f(p.m):'')+(p.y.length?'\n\n'+you()+'만 고른 것\n'+f(p.y):''),'결과를 복사했어요!')};
+$('reset').onclick=function(){if(this.dataset.a){st={who:st.who,on:[],star:[],v:{}};items.forEach(function(x){x.f.forEach(function(f){f.value=''})});delete this.dataset.a;this.textContent='처음부터 다시 고르기';draw();scrollTo(0,0)}else{this.dataset.a=1;this.textContent='정말 지울까요? 한 번 더 누르면 모두 지워져요'}};
+addEventListener('hashchange',function(){if(/^#m=/.test(location.hash)){readMate();draw()}});
+readMate();draw();
+})();
+</script>
+</body>
+</html>
